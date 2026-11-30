@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 3: Algoritma Pemecahan Masalah — Informatika Kelas X SMK</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvaPurple: '#7D2AE8',
+            canvaTeal: '#00C4CC',
+            canvaCoral: '#FF5E62',
+            canvaAmber: '#FFB020',
+          },
+          boxShadow: {
+            canva: '0 12px 32px -10px rgba(125, 42, 232, 0.2)',
+            card: '0 4px 20px -4px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f6f3ff 0%, #edfbff 50%, #fff7f0 100%);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(125, 42, 232, 0.45);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(125, 42, 232, 0);
+      }
+    }
+
+    .vn-active {
+      animation: pulseGlow 1.1s infinite;
+      border-color: #7d2ae8 !important;
+      background-color: #f3e8ff !important;
+      transform: scale(1.03);
+    }
+
+    /* Flowchart shapes */
+    .fc-terminal {
+      border-radius: 9999px;
+    }
+    .fc-process {
+      border-radius: 0.75rem;
+    }
+    .fc-io {
+      transform: skewX(-12deg);
+      border-radius: 0.5rem;
+    }
+    .fc-io > span {
+      display: inline-block;
+      transform: skewX(12deg);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-purple-200 selection:text-purple-900">
+  <!-- TOP STICKY NAVBAR -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 border-b border-purple-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-canvaPurple via-indigo-600 to-canvaTeal flex items-center justify-center text-white shadow-canva shrink-0 font-display font-extrabold text-lg">
+          ⚡
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-display font-extrabold text-base sm:text-xl tracking-tight bg-gradient-to-r from-canvaPurple to-cyan-600 bg-clip-text text-transparent">
+              Unit 3: Algoritma Pemecahan Masalah
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800">
+              Informatika Kelas X SMK
+            </span>
+          </div>
+          <p class="text-xs text-slate-500">
+            Lab Simulasi Struktur Data, Validasi GIGO, Arsitektur Von Neumann, Jobsheet &amp; Evaluasi
+          </p>
+        </div>
+      </div>
+
+      <!-- Primary 3 Navigation Buttons + Tanya Gemini -->
+      <nav aria-label="Navigasi Utama" class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          id="navBtn-materi"
+          onclick="switchMainSection('materi')"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm transition cursor-pointer bg-canvaPurple text-white shadow-canva"
+        >
+          <span>📘</span>
+          <span>MATERI</span>
+        </button>
+
+        <button
+          type="button"
+          id="navBtn-jobsheet"
+          onclick="switchMainSection('jobsheet')"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-cyan-400 hover:text-cyan-700"
+        >
+          <span>🛠️</span>
+          <span>JOBSHEET</span>
+        </button>
+
+        <button
+          type="button"
+          id="navBtn-tugas"
+          onclick="switchMainSection('tugas')"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-amber-400 hover:text-amber-700"
+        >
+          <span>📝</span>
+          <span>TUGAS</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openGeminiDrawer()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-canvaPurple via-indigo-600 to-canvaTeal hover:brightness-105 active:scale-95 transition shadow-canva cursor-pointer"
+        >
+          <span>✦</span>
+          <span>Tanya Gemini</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: MATERI INTERAKTIF & SIMULATIF                              -->
+    <!-- ===================================================================== -->
+    <section id="section-materi" class="space-y-6 animate-fade-up">
+      <!-- Banner Peta Konsep Unit 3 -->
+      <div class="rounded-3xl bg-white border border-purple-100 shadow-card p-5 sm:p-7 relative overflow-hidden">
+        <div class="absolute -right-14 -top-14 w-56 h-56 rounded-full bg-gradient-to-br from-canvaTeal/20 to-canvaPurple/20 blur-2xl pointer-events-none"></div>
+        <div class="relative space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold mb-2">
+                <span>🗺️</span>
+                <span>Peta Konsep &amp; Laboratorium Simulasi</span>
+              </span>
+              <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Eksplorasi Interaktif <span class="text-canvaPurple">Algoritma</span> &amp; <span class="text-cyan-600">Komputasi</span>
+              </h1>
+              <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+                Pilih salah satu dari 3 sub-materi di bawah untuk mencoba langsung simulasi struktur data, pembersihan anomali data GIGO, hingga siklus kerja CPU Von Neumann.
+              </p>
+            </div>
+          </div>
+
+          <!-- 3 Sub-Materi Selector Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-2">
+            <button
+              type="button"
+              id="subMatBtn-1"
+              onclick="switchSubMateri(1)"
+              class="text-left p-4 rounded-2xl border-2 transition cursor-pointer bg-purple-50/90 border-canvaPurple shadow-sm"
+            >
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-canvaPurple text-white">Sub-Materi 1</span>
+                <span class="text-xl">📦</span>
+              </div>
+              <h2 class="font-display font-extrabold text-base text-slate-900">Struktur Data &amp; Algoritma Standar</h2>
+              <p class="text-xs text-slate-600 mt-1">Simulasi Array, Stack (LIFO), Queue (FIFO), Linear vs Binary Search, &amp; Bubble Sort.</p>
+            </button>
+
+            <button
+              type="button"
+              id="subMatBtn-2"
+              onclick="switchSubMateri(2)"
+              class="text-left p-4 rounded-2xl border-2 transition cursor-pointer bg-white border-slate-200 hover:border-cyan-400"
+            >
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-100 text-cyan-800">Sub-Materi 2</span>
+                <span class="text-xl">🧹</span>
+              </div>
+              <h2 class="font-display font-extrabold text-base text-slate-900">Kualitas &amp; Validitas Data Komputasi</h2>
+              <p class="text-xs text-slate-600 mt-1">Simulator GIGO, Validator Usia/Email, &amp; Mini-Game Data Cleaning Studio 100%.</p>
+            </button>
+
+            <button
+              type="button"
+              id="subMatBtn-3"
+              onclick="switchSubMateri(3)"
+              class="text-left p-4 rounded-2xl border-2 transition cursor-pointer bg-white border-slate-200 hover:border-amber-400"
+            >
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800">Sub-Materi 3</span>
+                <span class="text-xl">🖥️</span>
+              </div>
+              <h2 class="font-display font-extrabold text-base text-slate-900">Simulasi Proses Komputasi</h2>
+              <p class="text-xs text-slate-600 mt-1">Arsitektur Von Neumann (Input-RAM-CU/ALU-Output), Siklus I-P-O &amp; Peran Sistem Operasi.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SUB-MATERI 1: STRUKTUR DATA & ALGORITMA STANDAR                     -->
+      <!-- =================================================================== -->
+      <div id="subMateriContent-1" class="space-y-6 animate-fade-up">
+        <!-- Tujuan Pembelajaran Pill -->
+        <div class="rounded-2xl bg-purple-900 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-purple-200">🎯 Tujuan Pembelajaran Sub-Materi 1</div>
+            <p class="text-xs sm:text-sm text-purple-50 mt-1">
+              Memahami wadah penyimpanan data terstruktur (<strong>Array, Stack, Queue</strong>) serta mempraktikkan algoritma pencarian (<strong>Linear &amp; Binary Search</strong>) dan pengurutan (<strong>Bubble Sort</strong>).
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="askGeminiPreset('Jelaskan analogi sehari-hari perbedaan Array, Stack, dan Queue untuk siswa SMK kelas X!')"
+            class="shrink-0 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer"
+          >
+            ✦ Minta Analogi Gemini
+          </button>
+        </div>
+
+        <!-- A. SIMULATOR 3 STRUKTUR DATA (ARRAY, STACK, QUEUE) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- 1. ARRAY (LARIK) -->
+          <div class="rounded-3xl bg-white border border-purple-100 shadow-card p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold">1. ARRAY (Larik)</span>
+                <span class="text-xs font-mono font-bold text-slate-400">Indeks [0..4]</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-900">Deretan Kotak Loker Berindeks</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Kumpulan elemen bertipe sama yang disimpan berurutan di memori menggunakan <strong>nomor indeks</strong> (mulai dari <code>0</code>).
+              </p>
+
+              <!-- Visual Loker Array -->
+              <div id="arrayVisualContainer" class="grid grid-cols-5 gap-1.5 pt-2">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-slate-100">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Pilih Indeks</label>
+                  <select id="arrayIndexSelect" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-slate-50">
+                    <option value="0">Indeks [0]</option>
+                    <option value="1">Indeks [1]</option>
+                    <option value="2">Indeks [2]</option>
+                    <option value="3">Indeks [3]</option>
+                    <option value="4">Indeks [4]</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Nilai Baru</label>
+                  <input id="arrayValueInput" type="number" value="95" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs font-bold" />
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="accessArrayIndex()" class="flex-1 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold text-xs cursor-pointer">
+                  Akses [i]
+                </button>
+                <button type="button" onclick="updateArrayIndex()" class="flex-1 py-2 rounded-xl bg-canvaPurple hover:brightness-105 text-white font-bold text-xs cursor-pointer">
+                  Ubah Nilai
+                </button>
+              </div>
+              <div id="arrayLog" class="text-[11px] font-medium text-purple-800 bg-purple-50 rounded-xl px-3 py-2">
+                Klik indeks loker atau tekan tombol untuk mengakses elemen array.
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. STACK (TUMPUKAN - LIFO) -->
+          <div class="rounded-3xl bg-white border border-cyan-100 shadow-card p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-800 text-xs font-extrabold">2. STACK (Tumpukan)</span>
+                <span class="text-xs font-mono font-bold text-cyan-700">LIFO</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-900">Last In, First Out</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Seperti <strong>tumpukan piring</strong>: data yang terakhir masuk (<code>Push</code>) di puncak adalah yang pertama keluar (<code>Pop</code>).
+              </p>
+
+              <!-- Visual Stack Container -->
+              <div class="rounded-2xl bg-slate-50 border-2 border-dashed border-cyan-200 p-3 min-h-[156px] flex flex-col justify-end gap-1.5">
+                <div id="stackVisualContainer" class="flex flex-col-reverse gap-1.5">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-slate-100">
+              <div class="flex gap-2">
+                <button type="button" onclick="pushStack()" class="flex-1 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs cursor-pointer">
+                  + Push (Tambah Atas)
+                </button>
+                <button type="button" onclick="popStack()" class="flex-1 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs cursor-pointer">
+                  - Pop (Ambil Atas)
+                </button>
+              </div>
+              <div id="stackLog" class="text-[11px] font-medium text-cyan-900 bg-cyan-50 rounded-xl px-3 py-2">
+                Puncak (TOP) berada di paling atas tumpukan.
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. QUEUE (ANTREAN - FIFO) -->
+          <div class="rounded-3xl bg-white border border-amber-100 shadow-card p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">3. QUEUE (Antrean)</span>
+                <span class="text-xs font-mono font-bold text-amber-700">FIFO</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-900">First In, First Out</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Seperti <strong>antrean loket / print queue</strong>: yang datang pertama (<code>Enqueue</code>) akan dilayani lebih dulu (<code>Dequeue</code>).
+              </p>
+
+              <!-- Visual Queue Container -->
+              <div class="rounded-2xl bg-amber-50/60 border border-amber-200 p-3 min-h-[156px] flex flex-col justify-center space-y-2">
+                <div class="flex justify-between text-[10px] font-extrabold uppercase tracking-wider text-amber-800 px-1">
+                  <span>← Keluar (Front)</span>
+                  <span>Masuk (Rear) ←</span>
+                </div>
+                <div id="queueVisualContainer" class="flex items-center gap-1.5 overflow-x-auto py-2 px-1">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-slate-100">
+              <div class="flex gap-2">
+                <button type="button" onclick="enqueueItem()" class="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs cursor-pointer">
+                  + Enqueue (Masuk)
+                </button>
+                <button type="button" onclick="dequeueItem()" class="flex-1 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs cursor-pointer">
+                  ✓ Dequeue (Layani)
+                </button>
+              </div>
+              <div id="queueLog" class="text-[11px] font-medium text-amber-900 bg-amber-50 rounded-xl px-3 py-2">
+                Antrean depan selalu diproses lebih dulu.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- B. SIMULASI ALGORITMA PENCARIAN (LINEAR SEARCH VS BINARY SEARCH) -->
+        <div class="rounded-3xl bg-white border border-purple-100 shadow-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold">🔍 Algoritma Pencarian (Searching)</span>
+              <h3 class="font-display font-extrabold text-xl text-slate-900 mt-1">
+                Perbandingan Linear Search vs Binary Search
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Pilih angka target pada daftar terurut berikut, lalu jalankan langkah demi langkah untuk melihat perbedaan jumlah langkahnya!
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="text-xs font-bold text-slate-700">Target Dicari:</label>
+              <select id="searchTargetSelect" onchange="resetSearchSimulation()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-extrabold bg-slate-50">
+                <option value="12">12 (Awal)</option>
+                <option value="25">25</option>
+                <option value="37">37</option>
+                <option value="48">48 (Tengah)</option>
+                <option value="59">59</option>
+                <option value="74">74</option>
+                <option value="88" selected>88 (Ujung Kanan)</option>
+                <option value="95">95 (Terakhir)</option>
+              </select>
+              <button
+                type="button"
+                onclick="stepSearchSimulation()"
+                class="px-4 py-2 rounded-xl bg-canvaPurple hover:brightness-105 text-white font-bold text-xs cursor-pointer"
+              >
+                ▶ Langkah Berikutnya
+              </button>
+              <button
+                type="button"
+                onclick="resetSearchSimulation()"
+                class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Linear Search Box -->
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="font-display font-bold text-base text-slate-900">1. Linear Search (Pencarian Linier)</h4>
+                  <p class="text-xs text-slate-500">Cek satu per satu dari indeks 0 sampai akhir (tidak wajib terurut).</p>
+                </div>
+                <span id="linearStepBadge" class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">
+                  Langkah: 0
+                </span>
+              </div>
+              <div id="linearBoxes" class="grid grid-cols-8 gap-1.5"></div>
+              <p id="linearStatus" class="text-xs font-medium text-slate-700 bg-white rounded-xl p-2.5 border border-slate-200">
+                Tekan "Langkah Berikutnya" untuk mulai memeriksa dari kiri.
+              </p>
+            </div>
+
+            <!-- Binary Search Box -->
+            <div class="rounded-2xl bg-cyan-50/50 border border-cyan-200 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="font-display font-bold text-base text-slate-900">2. Binary Search (Pencarian Biner)</h4>
+                  <p class="text-xs text-slate-600">Bagi dua di titik tengah (<strong>syarat: data wajib terurut</strong>).</p>
+                </div>
+                <span id="binaryStepBadge" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                  Langkah: 0
+                </span>
+              </div>
+              <div id="binaryBoxes" class="grid grid-cols-8 gap-1.5"></div>
+              <p id="binaryStatus" class="text-xs font-medium text-cyan-900 bg-white rounded-xl p-2.5 border border-cyan-200">
+                Tekan "Langkah Berikutnya" untuk membelah area pencarian di elemen tengah.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- C. SIMULASI BUBBLE SORT -->
+        <div class="rounded-3xl bg-white border border-amber-100 shadow-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">🫧 Algoritma Pengurutan (Sorting)</span>
+              <h3 class="font-display font-extrabold text-xl text-slate-900 mt-1">
+                Simulasi Bubble Sort (Ascending / Menaik)
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Membandingkan dua elemen bertetangga; jika kiri &gt; kanan, posisinya ditukar (<em>swap</em>) sehingga angka besar "mengapung" ke kanan.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="stepBubbleSort()"
+                class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs cursor-pointer"
+              >
+                ▶ Langkah Berikutnya
+              </button>
+              <button
+                type="button"
+                onclick="resetBubbleSort([5, 2, 9, 1, 6])"
+                class="px-3 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold text-xs cursor-pointer"
+              >
+                Data PDF [5, 2, 9, 1, 6]
+              </button>
+              <button
+                type="button"
+                onclick="randomizeBubbleSort()"
+                class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer"
+              >
+                🎲 Acak Ulang
+              </button>
+            </div>
+          </div>
+
+          <div id="bubbleBarsContainer" class="flex items-end justify-center gap-3 sm:gap-5 h-44 pt-4 px-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div id="bubbleStatusText" class="text-xs sm:text-sm font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
+            Siap mengurutkan! Klik "Langkah Berikutnya" untuk membandingkan pasangan angka bertetangga.
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SUB-MATERI 2: KUALITAS & VALIDITAS DATA KOMPUTASI                   -->
+      <!-- =================================================================== -->
+      <div id="subMateriContent-2" class="hidden space-y-6 animate-fade-up">
+        <!-- Prinsip GIGO Banner -->
+        <div class="rounded-2xl bg-gradient-to-r from-cyan-700 to-teal-700 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-cyan-100">⚠️ Hukum Besi Komputasi: GIGO</div>
+            <p class="text-xs sm:text-sm text-white mt-1">
+              <strong>Garbage In, Garbage Out:</strong> Komputer tidak memiliki akal sehat (<em>common sense</em>). Jika data masukan salah/kotor, hasil laporan pasti keliru meskipun rumusnya canggih!
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="askGeminiPreset('Berikan contoh kasus nyata dampak prinsip GIGO (Garbage In Garbage Out) di sekolah atau perusahaan!')"
+            class="shrink-0 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer"
+          >
+            ✦ Tanya Kasus GIGO ke Gemini
+          </button>
+        </div>
+
+        <!-- 1. SIMULATOR VALIDASI DATA (DATA VALIDATION) -->
+        <div class="rounded-3xl bg-white border border-cyan-100 shadow-card p-5 sm:p-6 space-y-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-800 text-xs font-extrabold">🛡️ Simulator Validasi Data (Data Validation)</span>
+            <h3 class="font-display font-extrabold text-xl text-slate-900 mt-1">
+              Uji Filter Masukan Formulir Siswa
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Coba masukkan nilai yang salah seperti usia <code>-5</code> atau <code>dua belas</code>, dan email tanpa <code>@</code> (misal <code>andigmail.com</code>), lalu lihat bagaimana aturan validasi menolaknya!
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+            <div class="space-y-3 rounded-2xl bg-slate-50 p-4 border border-slate-200">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">
+                  Kolom Usia Siswa (Aturan: Angka positif 0 – 100)
+                </label>
+                <div class="flex gap-2">
+                  <input
+                    id="valAgeInput"
+                    type="text"
+                    value="-5"
+                    placeholder="Contoh: 16"
+                    class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white"
+                  />
+                  <button type="button" onclick="setSampleValidation('-5', 'andigmail.com')" class="px-2.5 py-1 rounded-xl bg-rose-100 text-rose-800 text-xs font-bold cursor-pointer">
+                    Isi Salah
+                  </button>
+                  <button type="button" onclick="setSampleValidation('16', 'andi@smk.sch.id')" class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold cursor-pointer">
+                    Isi Valid
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">
+                  Kolom Alamat Email (Aturan: Wajib mengandung "@" dan ".")
+                </label>
+                <input
+                  id="valEmailInput"
+                  type="text"
+                  value="andigmail.com"
+                  placeholder="Contoh: andi@smk.sch.id"
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white"
+                />
+              </div>
+
+              <button
+                type="button"
+                onclick="runDataValidation()"
+                class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm cursor-pointer"
+              >
+                🔍 Jalankan Pemeriksaan Validasi
+              </button>
+            </div>
+
+            <div id="validationResultBox" class="rounded-2xl bg-rose-50 border border-rose-200 p-4 space-y-2.5">
+              <div class="font-display font-bold text-sm text-rose-900">Status Validasi Sistem:</div>
+              <p class="text-xs text-rose-800 leading-relaxed">
+                Klik tombol <strong>"Jalankan Pemeriksaan Validasi"</strong> untuk menguji data di sebelah kiri.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. MINI-GAME: DATA CLEANING STUDIO -->
+        <div class="rounded-3xl bg-white border border-purple-100 shadow-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold">🎮 Mini-Game: Data Cleaning Studio</span>
+              <h3 class="font-display font-extrabold text-xl text-slate-900 mt-1">
+                Bersihkan 4 Jenis Anomali Data Rapor!
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Klik tombol <strong>"Perbaiki"</strong> pada setiap baris data yang memiliki anomali (<em>Missing Data, Duplikasi, Outlier Ekstrem, Typo</em>) hingga skor kualitas data mencapai 100%.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="resetDataCleaningGame()"
+              class="self-start px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer"
+            >
+              🔄 Ulangi Simulasi
+            </button>
+          </div>
+
+          <!-- 4 Indikator Kualitas Data -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="rounded-2xl bg-purple-50 border border-purple-100 p-3 text-center">
+              <div class="text-[11px] font-bold text-purple-800">1. Akurasi (Accuracy)</div>
+              <div id="metricAccuracy" class="font-display font-extrabold text-lg text-canvaPurple mt-0.5">75%</div>
+            </div>
+            <div class="rounded-2xl bg-cyan-50 border border-cyan-100 p-3 text-center">
+              <div class="text-[11px] font-bold text-cyan-800">2. Kelengkapan (Completeness)</div>
+              <div id="metricCompleteness" class="font-display font-extrabold text-lg text-cyan-700 mt-0.5">75%</div>
+            </div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-100 p-3 text-center">
+              <div class="text-[11px] font-bold text-amber-800">3. Konsistensi (Consistency)</div>
+              <div id="metricConsistency" class="font-display font-extrabold text-lg text-amber-700 mt-0.5">75%</div>
+            </div>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-100 p-3 text-center">
+              <div class="text-[11px] font-bold text-emerald-800">Skor Total Mutu Data</div>
+              <div id="metricTotalScore" class="font-display font-extrabold text-lg text-emerald-700 mt-0.5">60%</div>
+            </div>
+          </div>
+
+          <!-- Responsive Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead class="bg-slate-100 text-slate-700 font-display">
+                <tr>
+                  <th class="p-3">NIS</th>
+                  <th class="p-3">Nama Siswa</th>
+                  <th class="p-3">Kota Asal</th>
+                  <th class="p-3">Nilai Ujian</th>
+                  <th class="p-3">Jenis Anomali</th>
+                  <th class="p-3 text-right">Aksi Cleaning</th>
+                </tr>
+              </thead>
+              <tbody id="cleaningTableBody" class="divide-y divide-slate-200 bg-white">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SUB-MATERI 3: SIMULASI PROSES KOMPUTASI (VON NEUMANN & OS)          -->
+      <!-- =================================================================== -->
+      <div id="subMateriContent-3" class="hidden space-y-6 animate-fade-up">
+        <!-- Von Neumann Simulator -->
+        <div class="rounded-3xl bg-white border border-purple-100 shadow-card p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold">🧠 Arsitektur Komputer Von Neumann (1945)</span>
+              <h3 class="font-display font-extrabold text-xl text-slate-900 mt-1">
+                Simulator Siklus Instruksi: Input → Process → Output (I-P-O)
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Masukkan dua angka dan operasi matematika, lalu jalankan simulasi untuk melihat perjalanan data melalui <strong>Fetch → Decode → Execute → Store</strong>!
+              </p>
+            </div>
+          </div>
+
+          <!-- Input Control Bar -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-bold text-slate-700">Angka A:</label>
+              <input id="vnNumA" type="number" value="15" class="w-20 rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-bold bg-white" />
+            </div>
+            <select id="vnOp" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-extrabold bg-white">
+              <option value="+">+ (Tambah)</option>
+              <option value="-">- (Kurang)</option>
+              <option value="*">× (Kali)</option>
+              <option value=">">&gt; (Bandingkan Lebih Besar)</option>
+            </select>
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-bold text-slate-700">Angka B:</label>
+              <input id="vnNumB" type="number" value="25" class="w-20 rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-bold bg-white" />
+            </div>
+            <button
+              type="button"
+              id="runVnBtn"
+              onclick="runVonNeumannCycle()"
+              class="px-5 py-2 rounded-xl bg-gradient-to-r from-canvaPurple to-indigo-600 hover:brightness-105 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-sm"
+            >
+              ⚡ Jalankan Siklus I-P-O
+            </button>
+          </div>
+
+          <!-- Visual Architecture Diagram -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3.5 items-stretch">
+            <!-- 1. Input Device -->
+            <div id="vnBox-input" class="rounded-2xl border-2 border-slate-200 bg-white p-4 transition flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-extrabold text-cyan-700 uppercase">1. Input Device</div>
+                <div class="font-display font-bold text-base text-slate-900 mt-1">⌨️ Perangkat Masukan</div>
+                <p class="text-xs text-slate-500 mt-1">Keyboard &amp; Mouse mengirim data mentah dan instruksi pengguna.</p>
+              </div>
+              <div id="vnData-input" class="mt-3 px-3 py-2 rounded-xl bg-slate-100 font-mono text-xs font-bold text-slate-700">
+                Menunggu input...
+              </div>
+            </div>
+
+            <!-- 2. Memory / RAM -->
+            <div id="vnBox-ram" class="rounded-2xl border-2 border-slate-200 bg-white p-4 transition flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-extrabold text-amber-700 uppercase">2. Memory (RAM)</div>
+                <div class="font-display font-bold text-base text-slate-900 mt-1">💾 Memori Utama</div>
+                <p class="text-xs text-slate-500 mt-1">Menyimpan sementara instruksi &amp; data aktif (bersifat <em>volatil</em>).</p>
+              </div>
+              <div id="vnData-ram" class="mt-3 px-3 py-2 rounded-xl bg-slate-100 font-mono text-xs font-bold text-slate-700">
+                Alamat RAM kosong
+              </div>
+            </div>
+
+            <!-- 3. CPU (CU & ALU) -->
+            <div id="vnBox-cpu" class="rounded-2xl border-2 border-slate-200 bg-white p-4 transition flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-extrabold text-purple-700 uppercase">3. CPU ("Otak" Komputer)</div>
+                <div class="font-display font-bold text-base text-slate-900 mt-1">⚙️ Control Unit &amp; ALU</div>
+                <p class="text-xs text-slate-500 mt-1"><strong>CU</strong> menerjemahkan perintah (<em>Decode</em>), <strong>ALU</strong> menghitung/logika (<em>Execute</em>).</p>
+              </div>
+              <div id="vnData-cpu" class="mt-3 px-3 py-2 rounded-xl bg-slate-100 font-mono text-xs font-bold text-slate-700">
+                CU &amp; ALU Siaga
+              </div>
+            </div>
+
+            <!-- 4. Output Device -->
+            <div id="vnBox-output" class="rounded-2xl border-2 border-slate-200 bg-white p-4 transition flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-extrabold text-emerald-700 uppercase">4. Output Device</div>
+                <div class="font-display font-bold text-base text-slate-900 mt-1">🖥️ Perangkat Keluaran</div>
+                <p class="text-xs text-slate-500 mt-1">Monitor menampilkan hasil akhir pemrosesan kepada pengguna.</p>
+              </div>
+              <div id="vnData-output" class="mt-3 px-3 py-2 rounded-xl bg-slate-100 font-mono text-xs font-bold text-slate-700">
+                Hasil: -
+              </div>
+            </div>
+          </div>
+
+          <div id="vnCycleStatus" class="rounded-2xl bg-purple-50 border border-purple-200 px-4 py-3 text-xs sm:text-sm font-semibold text-purple-900">
+            Status Siklus: Klik <strong>"Jalankan Siklus I-P-O"</strong> untuk mengamati tahap 1. Fetch → 2. Decode → 3. Execute → 4. Store.
+          </div>
+        </div>
+
+        <!-- Peran Sistem Operasi Interactive Cards -->
+        <div class="rounded-3xl bg-white border border-cyan-100 shadow-card p-5 sm:p-6 space-y-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-800 text-xs font-extrabold">💿 Peran Sistem Operasi (Operating System)</span>
+            <h3 class="font-display font-extrabold text-xl text-slate-900 mt-1">
+              4 Fungsi Utama Pengendali Sumber Daya Komputer
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Klik salah satu kartu peran Sistem Operasi (Windows, Linux, Android, macOS) untuk melihat simulasi kerjanya.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button type="button" onclick="showOsRole('process')" class="text-left p-4 rounded-2xl bg-purple-50 hover:bg-purple-100 border border-purple-200 transition cursor-pointer">
+              <div class="text-2xl mb-1.5">🔄</div>
+              <div class="font-display font-bold text-sm text-slate-900">1. Manajemen Proses</div>
+              <div class="text-xs text-slate-600 mt-1">Mengatur multitasking CPU antar aplikasi.</div>
+            </button>
+            <button type="button" onclick="showOsRole('memory')" class="text-left p-4 rounded-2xl bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 transition cursor-pointer">
+              <div class="text-2xl mb-1.5">🧩</div>
+              <div class="font-display font-bold text-sm text-slate-900">2. Manajemen Memori</div>
+              <div class="text-xs text-slate-600 mt-1">Membagi ruang RAM agar tidak bentrok (crash).</div>
+            </button>
+            <button type="button" onclick="showOsRole('driver')" class="text-left p-4 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 transition cursor-pointer">
+              <div class="text-2xl mb-1.5">🖨️</div>
+              <div class="font-display font-bold text-sm text-slate-900">3. Manajemen Hardware</div>
+              <div class="text-xs text-slate-600 mt-1">Jembatan komunikasi aplikasi &amp; printer (Driver).</div>
+            </button>
+            <button type="button" onclick="showOsRole('security')" class="text-left p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer">
+              <div class="text-2xl mb-1.5">🔐</div>
+              <div class="font-display font-bold text-sm text-slate-900">4. Keamanan &amp; Hak Akses</div>
+              <div class="text-xs text-slate-600 mt-1">Melindungi sistem dari akses ilegal &amp; menjaga data.</div>
+            </button>
+          </div>
+
+          <div id="osRoleDetailBox" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong>Manajemen Proses (Multitasking):</strong> Saat siswa mengetik kode program sambil membuka browser materi dan mendengarkan musik, Sistem Operasi membagi waktu eksekusi CPU secara cepat bergantian sehingga semua aplikasi tampak berjalan bersamaan dengan lancar.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: JOBSHEET PRAKTIKUM (INDIVIDU & KELOMPOK PBL)               -->
+    <!-- ===================================================================== -->
+    <section id="section-jobsheet" class="hidden space-y-6 animate-fade-up">
+      <div class="rounded-3xl bg-white border border-cyan-100 shadow-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-cyan-100 text-cyan-800 text-xs font-extrabold">🛠️ Lembar Kerja Praktikum Digital</span>
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+              Jobsheet Berpikir Komputasional
+            </h1>
+            <p class="text-sm text-slate-600 mt-1">
+              Kerjakan praktikum individu maupun proyek kelompok (PBL) langsung di lembar kerja interaktif ini, uji simulasinya, dan minta umpan balik dari Gemini!
+            </p>
+          </div>
+
+          <!-- Switch Tab Individu vs Kelompok -->
+          <div class="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200 self-start">
+            <button
+              type="button"
+              id="jsTabBtn-individu"
+              onclick="switchJobsheetTab('individu')"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-canvaPurple shadow-2xs"
+            >
+              👤 Praktikum Individu
+            </button>
+            <button
+              type="button"
+              id="jsTabBtn-kelompok"
+              onclick="switchJobsheetTab('kelompok')"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900"
+            >
+              👥 Praktikum Kelompok (PBL)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB A: JOBSHEET INDIVIDU (VENDING MACHINE SARI BUAH SEHAT) -->
+      <div id="jobsheetContent-individu" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 rounded-3xl bg-white border border-purple-100 shadow-card p-5 sm:p-6 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-canvaPurple">Jobsheet B • Praktikum Individu</span>
+            <h2 class="font-display font-extrabold text-xl text-slate-900 mt-0.5">
+              Perancangan Algoritma Vending Machine Sari Buah Sehat
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              <strong>Skenario:</strong> Anda adalah pengelola kantin digital sekolah yang merancang mesin penjual otomatis minuman sari buah sehat. Mesin menerima uang pas, memeriksa ketersediaan stok, dan mengeluarkan produk.
+            </p>
+          </div>
+
+          <!-- Identitas Siswa -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Siswa</label>
+              <input id="jsIndNama" type="text" placeholder="Contoh: Raka Pratama" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kelas / Jurusan SMK</label>
+              <input id="jsIndKelas" type="text" placeholder="Contoh: X RPL 1 / X TKJ 2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <!-- 4 Langkah Kerja Berpikir Komputasional -->
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-extrabold text-purple-900 mb-1">
+                1. Dekomposisi (Pecah sistem menjadi 3 modul utama: Pembayaran, Pengecekan Stok, Pengeluaran Barang)
+              </label>
+              <textarea id="jsIndDekomposisi" rows="2" class="w-full rounded-xl border border-slate-300 p-2.5 text-xs sm:text-sm" placeholder="Tuliskan uraian 3 modul utama vending machine...">1) Modul Pembayaran: membaca nominal Uang_Masuk. 2) Modul Pengecekan Stok: memeriksa Stok_Produk > 0. 3) Modul Pengeluaran Barang: mengeluarkan sari buah & mengurangi stok.</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-cyan-900 mb-1">
+                2. Pengenalan Pola (Tentukan kondisi logika yang berulang setiap kali pembeli bertransaksi)
+              </label>
+              <textarea id="jsIndPola" rows="2" class="w-full rounded-xl border border-slate-300 p-2.5 text-xs sm:text-sm" placeholder="Contoh: Jika stok > 0 dan uang pas -> keluarkan minuman; jika uang kurang -> minta tambah uang...">Jika Stok_Produk == 0 maka tampilkan 'Stok Habis'. Jika Uang_Masuk < Harga_Barang maka minta tambah uang; jika Uang_Masuk == Harga_Barang maka proses transaksi.</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-amber-900 mb-1">
+                3. Abstraksi (Tentukan variabel inti yang dibutuhkan sistem)
+              </label>
+              <input id="jsIndAbstraksi" type="text" value="Uang_Masuk, Harga_Barang (Rp 5.000), Stok_Produk" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-slate-900 mb-1">
+                4. Perancangan Algoritma (Pseudocode Terstruktur)
+              </label>
+              <textarea id="jsIndPseudocode" rows="6" class="w-full rounded-xl border border-slate-300 bg-slate-900 text-emerald-300 font-mono p-3 text-xs leading-relaxed">MULAI
+  INPUT Uang_Masuk
+  SET Harga_Barang = 5000
+  IF Stok_Produk <= 0 THEN
+    PRINT "Maaf, Stok Sari Buah Habis"
+  ELSE IF Uang_Masuk < Harga_Barang THEN
+    PRINT "Uang Kurang, Silakan Tambah Uang"
+  ELSE IF Uang_Masuk == Harga_Barang THEN
+    Stok_Produk = Stok_Produk - 1
+    PRINT "Keluarkan Sari Buah Sehat"
+  ELSE
+    PRINT "Gunakan Uang Pas Rp 5.000"
+  ENDIF
+SELESAI</textarea>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <button
+              type="button"
+              onclick="reviewJobsheetWithGemini('individu')"
+              class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-canvaPurple to-indigo-600 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-sm"
+            >
+              ✦ Cek Pseudocode dengan Gemini
+            </button>
+            <button
+              type="button"
+              onclick="copyJobsheetReport('individu')"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm cursor-pointer"
+            >
+              📋 Salin Laporan Jobsheet
+            </button>
+          </div>
+          <div id="jsIndCopyNotice" class="hidden text-xs font-bold text-emerald-700"></div>
+        </div>
+
+        <!-- Mini Simulator Vending Machine -->
+        <div class="lg:col-span-5 rounded-3xl bg-white border border-amber-100 shadow-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">🍹 Uji Logika Vending Machine</span>
+              <h3 class="font-display font-extrabold text-lg text-slate-900 mt-1">Simulator Sari Buah Sehat</h3>
+            </div>
+            <span id="vmStockBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+              Stok: 3 Botol
+            </span>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-b from-amber-50 to-orange-50 border border-amber-200 p-4 space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+              <span>Harga Produk (Harga_Barang):</span>
+              <span class="font-mono text-amber-900">Rp 5.000 (Uang Pas)</span>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Masukkan Nominal Uang (Uang_Masuk):</label>
+              <select id="vmMoneyInput" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm font-bold">
+                <option value="2000">Rp 2.000 (Uang Kurang)</option>
+                <option value="5000" selected>Rp 5.000 (Uang Pas)</option>
+                <option value="10000">Rp 10.000 (Bukan Uang Pas)</option>
+              </select>
+            </div>
+            <div class="flex gap-2">
+              <button
+                type="button"
+                onclick="simulateVendingMachine()"
+                class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm cursor-pointer"
+              >
+                ▶ Jalankan Transaksi
+              </button>
+              <button
+                type="button"
+                onclick="restockVendingMachine()"
+                class="px-3 py-2.5 rounded-xl bg-white border border-amber-300 text-amber-900 font-bold text-xs cursor-pointer"
+              >
+                Isi Stok (3)
+              </button>
+            </div>
+          </div>
+
+          <div id="vmOutputScreen" class="rounded-2xl bg-slate-900 text-emerald-300 font-mono p-4 text-xs leading-relaxed">
+            [LAYAR MESIN SIAP] Pilih nominal uang lalu klik "Jalankan Transaksi" untuk menguji percabangan IF-ELSE!
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB B: JOBSHEET KELOMPOK PBL (SELF-SERVICE KIOSK KOPERASI) -->
+      <div id="jobsheetContent-kelompok" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 rounded-3xl bg-white border border-cyan-100 shadow-card p-5 sm:p-6 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-700">Jobsheet C • Praktikum Kelompok (PBL 3–4 Orang)</span>
+            <h2 class="font-display font-extrabold text-xl text-slate-900 mt-0.5">
+              Sistem Kasir Mandiri (Self-Service Kiosk) Koperasi Sekolah
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              <strong>Problem Statement:</strong> Koperasi sekolah sering mengalami penumpukan antrean saat jam istirahat akibat lambatnya pencatatan inventaris dan perhitungan total belanjaan secara manual.
+            </p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kelompok &amp; Anggota (3–4 Siswa)</label>
+            <input id="jsKelMembers" type="text" placeholder="Kelompok 1: Budi, Siti, Dimas, Ayu" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-rose-900 mb-1">
+              1. Analisis Masalah Bersama (Identifikasi titik kemacetan / bottleneck antrean koperasi)
+            </label>
+            <textarea id="jsKelBottleneck" rows="2" class="w-full rounded-xl border border-slate-300 p-2.5 text-xs sm:text-sm" placeholder="Tuliskan penyebab antrean menumpuk saat jam istirahat...">Pencatatan harga barang masih manual di buku tulis dan perhitungan kembalian oleh satu kasir membutuhkan waktu lama saat jam istirahat.</textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-cyan-900 mb-1">
+              2. Pemetaan Solusi 4 Pilar Berpikir Komputasional
+            </label>
+            <textarea id="jsKelPillars" rows="3" class="w-full rounded-xl border border-slate-300 p-2.5 text-xs sm:text-sm" placeholder="Uraikan Dekomposisi, Pengenalan Pola, Abstraksi, & Algoritma sistem kiosk...">Dekomposisi: Modul Scan Barcode, Hitung Total, & Pembayaran QR/Tunai. Pola: Perulangan scan barang selama masih ada item. Abstraksi: Kode_Barang, Harga, Jumlah, Total_Bayar.</textarea>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <button
+              type="button"
+              onclick="reviewJobsheetWithGemini('kelompok')"
+              class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-sm"
+            >
+              ✦ Evaluasi Solusi Kelompok dengan Gemini
+            </button>
+            <button
+              type="button"
+              onclick="copyJobsheetReport('kelompok')"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm cursor-pointer"
+            >
+              📋 Salin Hasil Diskusi Kelompok
+            </button>
+          </div>
+          <div id="jsKelCopyNotice" class="hidden text-xs font-bold text-emerald-700"></div>
+        </div>
+
+        <!-- Flowchart Builder Interaktif -->
+        <div class="lg:col-span-5 rounded-3xl bg-white border border-purple-100 shadow-card p-5 sm:p-6 space-y-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold">🔀 Flowchart Builder Self-Service Kiosk</span>
+            <h3 class="font-display font-extrabold text-lg text-slate-900 mt-1">Susun Simbol Diagram Alir Transaksi</h3>
+            <p class="text-xs text-slate-600">
+              Klik tombol simbol flowchart di bawah untuk menyusun alur transaksi kasir mandiri koperasi!
+            </p>
+          </div>
+
+          <!-- Palette Simbol -->
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="addFlowStep('terminal', 'MULAI / SELESAI')" class="p-2 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs font-bold text-purple-900 cursor-pointer">
+              ⬭ Terminal (Mulai/Selesai)
+            </button>
+            <button type="button" onclick="addFlowStep('io', 'INPUT: Scan Barcode Barang')" class="p-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-xs font-bold text-cyan-900 cursor-pointer">
+              ▱ Input/Output (Scan/Struk)
+            </button>
+            <button type="button" onclick="addFlowStep('process', 'PROCESS: Total = Total + Harga')" class="p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-900 cursor-pointer">
+              ▭ Process (Hitung Total)
+            </button>
+            <button type="button" onclick="addFlowStep('decision', 'DECISION: Tambah Barang Lagi?')" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-bold text-rose-900 cursor-pointer">
+              ◇ Decision (Percabangan)
+            </button>
+          </div>
+
+          <div id="flowchartCanvas" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 min-h-[220px] flex flex-col items-center gap-2">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="flex justify-between items-center">
+            <button type="button" onclick="resetFlowchartDefault()" class="text-xs font-bold text-canvaPurple hover:underline cursor-pointer">
+              Muat Contoh Alur Lengkap
+            </button>
+            <button type="button" onclick="clearFlowchart()" class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">
+              Kosongkan Canvas
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: TUGAS & EVALUASI (20 PG + 10 ESAI)                         -->
+    <!-- ===================================================================== -->
+    <section id="section-tugas" class="hidden space-y-6 animate-fade-up">
+      <div class="rounded-3xl bg-white border border-amber-100 shadow-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">📝 Evaluasi &amp; Latihan Soal Mandiri Unit 3</span>
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+              Uji Kompetensi Algoritma Pemecahan Masalah
+            </h1>
+            <p class="text-sm text-slate-600 mt-1">
+              Terdiri dari <strong>20 Soal Pilihan Ganda</strong> dengan penilaian otomatis beserta pembahasan, serta <strong>10 Soal Esai / Studi Kasus Pseudocode</strong> yang dapat direview oleh Gemini.
+            </p>
+          </div>
+
+          <div class="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200 self-start">
+            <button
+              type="button"
+              id="tugasTabBtn-pg"
+              onclick="switchTugasTab('pg')"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-canvaPurple shadow-2xs"
+            >
+              ✅ Pilihan Ganda (20 Soal)
+            </button>
+            <button
+              type="button"
+              id="tugasTabBtn-esai"
+              onclick="switchTugasTab('esai')"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900"
+            >
+              ✍️ Soal Esai (10 Soal)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB PG: 20 SOAL PILIHAN GANDA -->
+      <div id="tugasContent-pg" class="space-y-5">
+        <!-- Sticky Score Bar -->
+        <div class="rounded-2xl bg-white border border-purple-100 shadow-card p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-bold text-slate-700">Terjawab: <strong id="pgAnsweredCount" class="text-canvaPurple">0 / 20</strong></span>
+            <span id="pgScoreBanner" class="hidden px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-extrabold">
+              Nilai Akhir: 0 / 100
+            </span>
+          </div>
+          <div class="flex gap-2">
+            <button
+              type="button"
+              onclick="gradeMcqQuiz()"
+              class="px-5 py-2 rounded-xl bg-canvaPurple hover:brightness-105 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-sm"
+            >
+              🎯 Periksa &amp; Hitung Nilai
+            </button>
+            <button
+              type="button"
+              onclick="resetMcqQuiz()"
+              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer"
+            >
+              Reset Jawaban
+            </button>
+          </div>
+        </div>
+
+        <div id="mcqContainer" class="space-y-4">
+          <!-- Rendered by JS (20 soal lengkap dari PDF) -->
+        </div>
+      </div>
+
+      <!-- TAB ESAI: 10 SOAL SUBJEKTIF -->
+      <div id="tugasContent-esai" class="hidden space-y-4">
+        <div id="essayContainer" class="space-y-4">
+          <!-- Rendered by JS (10 soal esai lengkap dari PDF) -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TANYA GEMINI SLIDE-OVER DRAWER / MODAL                                -->
+  <!-- ===================================================================== -->
+  <div id="geminiDrawer" class="fixed inset-0 z-50 hidden justify-end bg-slate-900/50 backdrop-blur-xs">
+    <div class="w-full max-w-lg bg-white h-full shadow-2xl flex flex-col border-l border-purple-100 animate-fade-up">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-canvaPurple via-indigo-600 to-canvaTeal px-5 py-4 text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center text-lg font-bold">✦</div>
+          <div>
+            <h2 class="font-display font-bold text-base sm:text-lg leading-tight">Tanya Gemini — Tutor SMK</h2>
+            <p class="text-xs text-purple-100">Asisten Algoritma, Struktur Data, GIGO &amp; Pseudocode</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeGeminiDrawer()"
+          class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Optional API Key Config -->
+      <div class="px-4 py-2.5 bg-purple-50 border-b border-purple-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <span class="font-semibold text-purple-900">🔑 Gemini API Key (opsional):</span>
+        <input
+          id="geminiApiKeyInput"
+          type="password"
+          placeholder="AIzaSy... (kosongkan = mode tutor bawaan)"
+          class="w-full sm:w-56 px-2.5 py-1 rounded-lg bg-white border border-purple-200 text-slate-800 text-xs outline-none focus:border-canvaPurple"
+        />
+      </div>
+
+      <!-- Chat Feed -->
+      <div id="geminiChatFeed" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/70">
+        <div class="flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-canvaPurple to-canvaTeal text-white flex items-center justify-center text-xs font-bold shrink-0">
+            AI
+          </div>
+          <div class="rounded-2xl rounded-tl-none bg-white border border-slate-200 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed shadow-2xs">
+            Halo siswa kelas X SMK! 👋 Saya <strong>Gemini Tutor</strong>. Tanyakan apa saja seputar <strong>Array, Stack, Queue, Binary Search, Bubble Sort, GIGO, Arsitektur Von Neumann</strong>, atau tempelkan <strong>pseudocode</strong> kamu untuk saya koreksi!
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Suggestions -->
+      <div class="px-4 py-2 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" onclick="sendGeminiMessage('Jelaskan perbedaan LIFO pada Stack dan FIFO pada Queue dengan contoh nyata!')" class="shrink-0 text-xs px-3 py-1.5 rounded-full bg-purple-50 hover:bg-purple-100 text-purple-900 font-semibold border border-purple-200 cursor-pointer">
+          Stack (LIFO) vs Queue (FIFO)
+        </button>
+        <button type="button" onclick="sendGeminiMessage('Mengapa Binary Search wajib memakai data yang sudah terurut?')" class="shrink-0 text-xs px-3 py-1.5 rounded-full bg-cyan-50 hover:bg-cyan-100 text-cyan-900 font-semibold border border-cyan-200 cursor-pointer">
+          Syarat Binary Search
+        </button>
+        <button type="button" onclick="sendGeminiMessage('Jelaskan fungsi Control Unit dan ALU di dalam CPU Von Neumann!')" class="shrink-0 text-xs px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold border border-amber-200 cursor-pointer">
+          CU vs ALU di CPU
+        </button>
+      </div>
+
+      <!-- Input Box -->
+      <form id="geminiChatForm" class="p-3.5 bg-white border-t border-slate-200 flex items-center gap-2">
+        <input
+          id="geminiUserInput"
+          type="text"
+          required
+          placeholder="Tulis pertanyaan atau tempel pseudocode..."
+          class="flex-1 px-3.5 py-2.5 rounded-2xl bg-slate-100 focus:bg-white border border-slate-200 focus:border-canvaPurple outline-none text-xs sm:text-sm"
+        />
+        <button
+          type="submit"
+          class="px-4 py-2.5 rounded-2xl bg-canvaPurple hover:brightness-105 text-white font-bold text-xs sm:text-sm cursor-pointer shrink-0"
+        >
+          Kirim
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. NAVIGASI UTAMA & SUB-MATERI
+    // =========================================================================
+    function switchMainSection(sec) {
+      ['materi', 'jobsheet', 'tugas'].forEach((name) => {
+        const sectionEl = document.getElementById('section-' + name);
+        const btnEl = document.getElementById('navBtn-' + name);
+        const isActive = name === sec;
+        sectionEl.classList.toggle('hidden', !isActive);
+
+        if (isActive) {
+          btnEl.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm transition cursor-pointer bg-canvaPurple text-white shadow-canva';
+        } else {
+          btnEl.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-purple-400 hover:text-canvaPurple';
+        }
+      });
+    }
+
+    function switchSubMateri(num) {
+      [1, 2, 3].forEach((id) => {
+        const content = document.getElementById('subMateriContent-' + id);
+        const btn = document.getElementById('subMatBtn-' + id);
+        const active = id === num;
+        content.classList.toggle('hidden', !active);
+        if (active) {
+          btn.className = 'text-left p-4 rounded-2xl border-2 transition cursor-pointer bg-purple-50/90 border-canvaPurple shadow-sm';
+        } else {
+          btn.className = 'text-left p-4 rounded-2xl border-2 transition cursor-pointer bg-white border-slate-200 hover:border-purple-300';
+        }
+      });
+    }
+
+    // =========================================================================
+    // 2. SUB-MATERI 1: SIMULATOR ARRAY, STACK, QUEUE
+    // =========================================================================
+    let arrayData = [78, 85, 90, 68, 92];
+    let activeArrayIdx = 0;
+
+    function renderArrayVisual() {
+      const container = document.getElementById('arrayVisualContainer');
+      container.innerHTML = arrayData.map((val, idx) => `
+        <button
+          type="button"
+          onclick="selectArrayBox(${idx})"
+          class="flex flex-col items-center p-2 rounded-xl border-2 transition cursor-pointer ${
+            idx === activeArrayIdx
+              ? 'bg-purple-100 border-canvaPurple text-purple-950 scale-105'
+              : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-purple-300'
+          }"
+        >
+          <span class="text-[10px] font-mono font-bold text-slate-500">[${idx}]</span>
+          <span class="font-display font-extrabold text-sm sm:text-base mt-0.5">${val}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectArrayBox(idx) {
+      activeArrayIdx = idx;
+      document.getElementById('arrayIndexSelect').value = String(idx);
+      renderArrayVisual();
+      document.getElementById('arrayLog').textContent = `Akses Array[${idx}] -> bernilai ${arrayData[idx]}.`;
+    }
+
+    function accessArrayIndex() {
+      const idx = parseInt(document.getElementById('arrayIndexSelect').value, 10);
+      selectArrayBox(idx);
+    }
+
+    function updateArrayIndex() {
+      const idx = parseInt(document.getElementById('arrayIndexSelect').value, 10);
+      const val = parseInt(document.getElementById('arrayValueInput').value, 10);
+      if (isNaN(val)) return;
+      arrayData[idx] = val;
+      activeArrayIdx = idx;
+      renderArrayVisual();
+      document.getElementById('arrayLog').textContent = `Berhasil mengubah Array[${idx}] menjadi ${val}!`;
+    }
+
+    // Stack (LIFO)
+    let stackData = ['Piring #1', 'Piring #2', 'Piring #3'];
+    let stackCounter = 4;
+
+    function renderStackVisual() {
+      const container = document.getElementById('stackVisualContainer');
+      if (stackData.length === 0) {
+        container.innerHTML = '<div class="text-center text-xs text-slate-400 py-6">Tumpukan kosong (Underflow jika di-Pop)</div>';
+        return;
+      }
+      container.innerHTML = stackData.map((item, idx) => {
+        const isTop = idx === stackData.length - 1;
+        return `
+          <div class="px-3 py-2 rounded-xl font-bold text-xs flex items-center justify-between ${
+            isTop
+              ? 'bg-cyan-600 text-white shadow-xs'
+              : 'bg-white border border-cyan-200 text-cyan-950'
+          }">
+            <span>🍽️ ${item}</span>
+            ${isTop ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-white/20">TOP (Puncak)</span>' : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pushStack() {
+      if (stackData.length >= 5) {
+        document.getElementById('stackLog').textContent = 'Tumpukan penuh (maksimal 5 elemen di simulasi)!';
+        return;
+      }
+      const label = `Piring #${stackCounter++}`;
+      stackData.push(label);
+      renderStackVisual();
+      document.getElementById('stackLog').textContent = `Push("${label}"): masuk ke puncak paling atas (TOP).`;
+    }
+
+    function popStack() {
+      if (stackData.length === 0) {
+        document.getElementById('stackLog').textContent = 'Stack kosong! Tidak ada elemen yang bisa di-Pop.';
+        return;
+      }
+      const removed = stackData.pop();
+      renderStackVisual();
+      document.getElementById('stackLog').textContent = `Pop() -> "${removed}" dikeluarkan pertama karena terakhir masuk (LIFO).`;
+    }
+
+    // Queue (FIFO)
+    let queueData = ['Siswa A', 'Siswa B', 'Siswa C'];
+    let queueCodeChar = 68; // 'D'
+
+    function renderQueueVisual() {
+      const container = document.getElementById('queueVisualContainer');
+      if (queueData.length === 0) {
+        container.innerHTML = '<div class="text-xs text-slate-400 py-4 w-full text-center">Antrean kosong</div>';
+        return;
+      }
+      container.innerHTML = queueData.map((item, idx) => `
+        <div class="shrink-0 px-3 py-2.5 rounded-xl text-xs font-bold border ${
+          idx === 0
+            ? 'bg-amber-500 text-white border-amber-600 shadow-xs'
+            : 'bg-white text-amber-950 border-amber-200'
+        }">
+          <div>${idx === 0 ? '⭐ ' : '🧑 '}${item}</div>
+          <div class="text-[10px] opacity-80">${idx === 0 ? 'Front' : idx === queueData.length - 1 ? 'Rear' : 'Antre'}</div>
+        </div>
+      `).join('');
+    }
+
+    function enqueueItem() {
+      if (queueData.length >= 5) {
+        document.getElementById('queueLog').textContent = 'Antrean penuh (maksimal 5 orang di simulasi)!';
+        return;
+      }
+      const name = `Siswa ${String.fromCharCode(queueCodeChar++)}`;
+      queueData.push(name);
+      renderQueueVisual();
+      document.getElementById('queueLog').textContent = `Enqueue("${name}"): masuk di bagian belakang antrean (Rear).`;
+    }
+
+    function dequeueItem() {
+      if (queueData.length === 0) {
+        document.getElementById('queueLog').textContent = 'Antrean kosong! Tidak ada yang perlu dilayani.';
+        return;
+      }
+      const served = queueData.shift();
+      renderQueueVisual();
+      document.getElementById('queueLog').textContent = `Dequeue() -> "${served}" dilayani pertama karena datang lebih awal (FIFO).`;
+    }
+
+    // =========================================================================
+    // 3. SUB-MATERI 1: LINEAR SEARCH VS BINARY SEARCH
+    // =========================================================================
+    const SEARCH_ARRAY = [12, 25, 37, 48, 59, 74, 88, 95];
+    let searchState = {
+      linearIdx: 0,
+      linearSteps: 0,
+      linearDone: false,
+      low: 0,
+      high: SEARCH_ARRAY.length - 1,
+      mid: -1,
+      binarySteps: 0,
+      binaryDone: false
+    };
+
+    function resetSearchSimulation() {
+      searchState = {
+        linearIdx: 0,
+        linearSteps: 0,
+        linearDone: false,
+        low: 0,
+        high: SEARCH_ARRAY.length - 1,
+        mid: -1,
+        binarySteps: 0,
+        binaryDone: false
+      };
+      document.getElementById('linearStepBadge').textContent = 'Langkah: 0';
+      document.getElementById('binaryStepBadge').textContent = 'Langkah: 0';
+      document.getElementById('linearStatus').textContent = 'Tekan "Langkah Berikutnya" untuk memeriksa satu per satu dari indeks 0.';
+      document.getElementById('binaryStatus').textContent = 'Tekan "Langkah Berikutnya" untuk membagi dua daftar di posisi tengah.';
+      renderSearchBoxes();
+    }
+
+    function renderSearchBoxes() {
+      const linearContainer = document.getElementById('linearBoxes');
+      const binaryContainer = document.getElementById('binaryBoxes');
+
+      linearContainer.innerHTML = SEARCH_ARRAY.map((num, idx) => {
+        let cls = 'bg-white border-slate-200 text-slate-700';
+        if (searchState.linearSteps > 0) {
+          if (idx === searchState.linearIdx && searchState.linearDone) {
+            cls = 'bg-emerald-500 border-emerald-600 text-white font-extrabold';
+          } else if (idx === searchState.linearIdx) {
+            cls = 'bg-amber-400 border-amber-500 text-slate-900 font-extrabold';
+          } else if (idx < searchState.linearIdx) {
+            cls = 'bg-slate-200 border-slate-300 text-slate-400';
+          }
+        }
+        return `<div class="py-2 rounded-lg border text-center font-mono text-xs ${cls}">${num}</div>`;
+      }).join('');
+
+      binaryContainer.innerHTML = SEARCH_ARRAY.map((num, idx) => {
+        let cls = 'bg-white border-cyan-200 text-slate-700';
+        if (searchState.binarySteps > 0) {
+          if (idx === searchState.mid && searchState.binaryDone) {
+            cls = 'bg-emerald-500 border-emerald-600 text-white font-extrabold';
+          } else if (idx === searchState.mid) {
+            cls = 'bg-canvaPurple border-purple-700 text-white font-extrabold';
+          } else if (idx < searchState.low || idx > searchState.high) {
+            cls = 'bg-slate-200 border-slate-300 text-slate-400 opacity-50';
+          } else {
+            cls = 'bg-cyan-100 border-cyan-400 text-cyan-950 font-bold';
+          }
+        }
+        return `<div class="py-2 rounded-lg border text-center font-mono text-xs ${cls}">${num}</div>`;
+      }).join('');
+    }
+
+    function stepSearchSimulation() {
+      const target = parseInt(document.getElementById('searchTargetSelect').value, 10);
+
+      // Step Linear Search
+      if (!searchState.linearDone && searchState.linearIdx < SEARCH_ARRAY.length) {
+        if (searchState.linearSteps > 0) {
+          searchState.linearIdx++;
+        }
+        searchState.linearSteps++;
+        const currentVal = SEARCH_ARRAY[searchState.linearIdx];
+        document.getElementById('linearStepBadge').textContent = `Langkah: ${searchState.linearSteps}`;
+        if (currentVal === target) {
+          searchState.linearDone = true;
+          document.getElementById('linearStatus').textContent = `✅ Ditemukan! Angka ${target} ketemu di indeks [${searchState.linearIdx}] dalam ${searchState.linearSteps} langkah.`;
+        } else {
+          document.getElementById('linearStatus').textContent = `Cek indeks [${searchState.linearIdx}] = ${currentVal} ≠ ${target}. Lanjut ke elemen berikutnya...`;
+        }
+      }
+
+      // Step Binary Search
+      if (!searchState.binaryDone && searchState.low <= searchState.high) {
+        searchState.binarySteps++;
+        searchState.mid = Math.floor((searchState.low + searchState.high) / 2);
+        const midVal = SEARCH_ARRAY[searchState.mid];
+        document.getElementById('binaryStepBadge').textContent = `Langkah: ${searchState.binarySteps}`;
+
+        if (midVal === target) {
+          searchState.binaryDone = true;
+          document.getElementById('binaryStatus').textContent = `⚡ Ketemu! Target ${target} sama dengan elemen tengah [${searchState.mid}] hanya dalam ${searchState.binarySteps} langkah!`;
+        } else if (target < midVal) {
+          document.getElementById('binaryStatus').textContent = `Tengah [${searchState.mid}] = ${midVal}. Karena ${target} < ${midVal}, buang bagian kanan & fokus ke kiri!`;
+          searchState.high = searchState.mid - 1;
+        } else {
+          document.getElementById('binaryStatus').textContent = `Tengah [${searchState.mid}] = ${midVal}. Karena ${target} > ${midVal}, buang bagian kiri & fokus ke kanan!`;
+          searchState.low = searchState.mid + 1;
+        }
+      }
+
+      renderSearchBoxes();
+    }
+
+    // =========================================================================
+    // 4. SUB-MATERI 1: SIMULASI BUBBLE SORT
+    // =========================================================================
+    let bubbleArr = [5, 2, 9, 1, 6];
+    let bubbleI = 0;
+    let bubbleJ = 0;
+    let bubbleDone = false;
+
+    function resetBubbleSort(arr) {
+      bubbleArr = [...arr];
+      bubbleI = 0;
+      bubbleJ = 0;
+      bubbleDone = false;
+      document.getElementById('bubbleStatusText').textContent = `Data awal: [${bubbleArr.join(', ')}]. Klik "Langkah Berikutnya" untuk membandingkan elemen bertetangga.`;
+      renderBubbleBars(-1, -1);
+    }
+
+    function randomizeBubbleSort() {
+      const rand = Array.from({ length: 5 }, () => Math.floor(Math.random() * 9) + 1);
+      resetBubbleSort(rand);
+    }
+
+    function renderBubbleBars(idxA, idxB) {
+      const container = document.getElementById('bubbleBarsContainer');
+      const maxVal = Math.max(...bubbleArr, 10);
+      container.innerHTML = bubbleArr.map((val, idx) => {
+        const heightPct = Math.max(25, Math.round((val / maxVal) * 100));
+        const isSortedTail = !bubbleDone && idx >= bubbleArr.length - bubbleI;
+        const isComparing = idx === idxA || idx === idxB;
+
+        let colorCls = 'from-canvaPurple to-indigo-500 text-white';
+        if (bubbleDone || isSortedTail) {
+          colorCls = 'from-emerald-500 to-teal-500 text-white';
+        } else if (isComparing) {
+          colorCls = 'from-amber-400 to-orange-500 text-slate-950 scale-105 ring-2 ring-amber-300';
+        }
+
+        return `
+          <div class="flex flex-col items-center justify-end h-full w-12 sm:w-14">
+            <div
+              style="height: ${heightPct}%"
+              class="w-full rounded-t-2xl bg-gradient-to-t ${colorCls} flex items-center justify-center font-display font-extrabold text-base sm:text-lg shadow-sm transition-all duration-200"
+            >
+              ${val}
+            </div>
+            <span class="text-[11px] font-mono font-bold text-slate-500 mt-1">[${idx}]</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function stepBubbleSort() {
+      if (bubbleDone) {
+        document.getElementById('bubbleStatusText').textContent = `✅ Pengurutan selesai! Hasil akhir ascending: [${bubbleArr.join(', ')}].`;
+        renderBubbleBars(-1, -1);
+        return;
+      }
+
+      const n = bubbleArr.length;
+      if (bubbleI < n - 1) {
+        if (bubbleJ < n - 1 - bubbleI) {
+          const left = bubbleArr[bubbleJ];
+          const right = bubbleArr[bubbleJ + 1];
+          let msg = '';
+          if (left > right) {
+            bubbleArr[bubbleJ] = right;
+            bubbleArr[bubbleJ + 1] = left;
+            msg = `Bandingkan ${left} dan ${right}: karena ${left} > ${right}, TUKAR posisinya → [${bubbleArr.join(', ')}]`;
+          } else {
+            msg = `Bandingkan ${left} dan ${right}: urutan sudah benar (${left} ≤ ${right}), tidak perlu ditukar.`;
+          }
+          renderBubbleBars(bubbleJ, bubbleJ + 1);
+          document.getElementById('bubbleStatusText').textContent = msg;
+          bubbleJ++;
+        } else {
+          bubbleJ = 0;
+          bubbleI++;
+          stepBubbleSort();
+        }
+      } else {
+        bubbleDone = true;
+        renderBubbleBars(-1, -1);
+        document.getElementById('bubbleStatusText').textContent = `🎉 Selesai! Seluruh data telah terurut secara menaik (ascending): [${bubbleArr.join(', ')}].`;
+      }
+    }
+
+    // =========================================================================
+    // 5. SUB-MATERI 2: VALIDASI DATA & MINI-GAME DATA CLEANING STUDIO
+    // =========================================================================
+    function setSampleValidation(age, email) {
+      document.getElementById('valAgeInput').value = age;
+      document.getElementById('valEmailInput').value = email;
+      runDataValidation();
+    }
+
+    function runDataValidation() {
+      const ageRaw = document.getElementById('valAgeInput').value.trim();
+      const emailRaw = document.getElementById('valEmailInput').value.trim();
+      const box = document.getElementById('validationResultBox');
+
+      const errors = [];
+      const ageNum = Number(ageRaw);
+      if (ageRaw === '' || isNaN(ageNum)) {
+        errors.push(`Usia "${ageRaw}" ditolak karena bukan angka numerik.`);
+      } else if (ageNum < 0 || ageNum > 100) {
+        errors.push(`Usia ${ageNum} ditolak karena di luar batas logis (0–100 tahun).`);
+      }
+
+      if (!emailRaw.includes('@') || !emailRaw.includes('.')) {
+        errors.push(`Email "${emailRaw}" ditolak karena tidak mengandung karakter "@" dan tanda titik ".".`);
+      }
+
+      if (errors.length > 0) {
+        box.className = 'rounded-2xl bg-rose-50 border border-rose-200 p-4 space-y-2';
+        box.innerHTML = `
+          <div class="font-display font-bold text-sm text-rose-900">⛔ DATA DITOLAK OLEH VALIDATOR (Mencegah GIGO!)</div>
+          <ul class="list-disc pl-5 text-xs text-rose-800 space-y-1">
+            ${errors.map((e) => `<li>${e}</li>`).join('')}
+          </ul>
+        `;
+      } else {
+        box.className = 'rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-2';
+        box.innerHTML = `
+          <div class="font-display font-bold text-sm text-emerald-900">✅ DATA VALID &amp; LOLOS PEMERIKSAAN</div>
+          <p class="text-xs text-emerald-800">
+            Usia <strong>${ageNum} tahun</strong> dan email <strong>${emailRaw}</strong> memenuhi aturan logis sehingga aman disimpan ke basis data!
+          </p>
+        `;
+      }
+    }
+
+    const INITIAL_DIRTY_ROWS = [
+      { id: 1, nis: '10241', nama: 'Andi Saputra', kota: 'Jakarta', nilai: '88', anomaly: 'Bersih', clean: true },
+      { id: 2, nis: '10242', nama: 'Siti Aminah', kota: '(Kosong)', nilai: '84', anomaly: 'Missing Data', clean: false, fixKota: 'Bandung', fixNilai: '84' },
+      { id: 3, nis: '10241', nama: 'Andi Saputra (Duplikat)', kota: 'Jakarta', nilai: '88', anomaly: 'Duplikasi Data', clean: false, removeOnFix: true },
+      { id: 4, nis: '10243', nama: 'Budi Santoso', kota: 'Surabaya', nilai: '1050', anomaly: 'Outlier Ekstrem', clean: false, fixKota: 'Surabaya', fixNilai: '95' },
+      { id: 5, nis: '10244', nama: 'Citra Lestari', kota: 'Jkrta', nilai: '90', anomaly: 'Typo (Salah Ketik)', clean: false, fixKota: 'Jakarta', fixNilai: '90' }
+    ];
+    let cleaningRows = JSON.parse(JSON.stringify(INITIAL_DIRTY_ROWS));
+
+    function resetDataCleaningGame() {
+      cleaningRows = JSON.parse(JSON.stringify(INITIAL_DIRTY_ROWS));
+      renderCleaningTable();
+    }
+
+    function fixDirtyRow(id) {
+      const idx = cleaningRows.findIndex((r) => r.id === id);
+      if (idx === -1) return;
+      const row = cleaningRows[idx];
+      if (row.removeOnFix) {
+        cleaningRows.splice(idx, 1);
+      } else {
+        row.kota = row.fixKota;
+        row.nilai = row.fixNilai;
+        row.anomaly = 'Bersih';
+        row.clean = true;
+      }
+      renderCleaningTable();
+    }
+
+    function renderCleaningTable() {
+      const tbody = document.getElementById('cleaningTableBody');
+      const dirtyCount = cleaningRows.filter((r) => !r.clean).length;
+      const pct = Math.round(((4 - dirtyCount) / 4) * 100);
+
+      document.getElementById('metricAccuracy').textContent = `${Math.min(100, 60 + (4 - dirtyCount) * 10)}%`;
+      document.getElementById('metricCompleteness').textContent = `${cleaningRows.some((r) => r.anomaly === 'Missing Data') ? 75 : 100}%`;
+      document.getElementById('metricConsistency').textContent = `${cleaningRows.some((r) => r.anomaly.includes('Typo') || r.anomaly.includes('Duplikasi')) ? 70 : 100}%`;
+      document.getElementById('metricTotalScore').textContent = `${pct}%`;
+
+      tbody.innerHTML = cleaningRows.map((r) => `
+        <tr class="${r.clean ? 'bg-white' : 'bg-rose-50/70'}">
+          <td class="p-3 font-mono font-bold">${r.nis}</td>
+          <td class="p-3 font-semibold">${r.nama}</td>
+          <td class="p-3">${r.kota}</td>
+          <td class="p-3 font-mono font-bold">${r.nilai}</td>
+          <td class="p-3">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${
+              r.clean ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+            }">
+              ${r.anomaly}
+            </span>
+          </td>
+          <td class="p-3 text-right">
+            ${
+              r.clean
+                ? '<span class="text-xs font-bold text-emerald-700">✓ Valid</span>'
+                : `<button type="button" onclick="fixDirtyRow(${r.id})" class="px-3 py-1.5 rounded-xl bg-canvaPurple hover:brightness-105 text-white text-xs font-bold cursor-pointer">${r.removeOnFix ? 'Hapus Duplikat' : 'Perbaiki Data'}</button>`
+            }
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. SUB-MATERI 3: SIMULATOR VON NEUMANN & SISTEM OPERASI
+    // =========================================================================
+    let vnRunning = false;
+
+    function runVonNeumannCycle() {
+      if (vnRunning) return;
+      vnRunning = true;
+
+      const a = Number(document.getElementById('vnNumA').value) || 0;
+      const b = Number(document.getElementById('vnNumB').value) || 0;
+      const op = document.getElementById('vnOp').value;
+      const statusEl = document.getElementById('vnCycleStatus');
+
+      let res = 0;
+      if (op === '+') res = a + b;
+      else if (op === '-') res = a - b;
+      else if (op === '*') res = a * b;
+      else if (op === '>') res = a > b ? `TRUE (${a} > ${b})` : `FALSE (${a} ≤ ${b})`;
+
+      const boxes = ['input', 'ram', 'cpu', 'output'];
+      boxes.forEach((k) => document.getElementById('vnBox-' + k).classList.remove('vn-active'));
+
+      // Step 1: Input -> RAM
+      document.getElementById('vnBox-input').classList.add('vn-active');
+      document.getElementById('vnData-input').textContent = `Input: ${a} ${op} ${b}`;
+      statusEl.textContent = 'Tahap 1 (Input & Store ke RAM): Perangkat masukan mengirim instruksi ke Memori Utama (RAM)...';
+
+      setTimeout(() => {
+        document.getElementById('vnBox-input').classList.remove('vn-active');
+        document.getElementById('vnBox-ram').classList.add('vn-active');
+        document.getElementById('vnData-ram').textContent = `0x01: ${a} | 0x02: ${b} | OP: ${op}`;
+        statusEl.textContent = 'Tahap 2 (Fetch): CPU mengambil instruksi & data dari alamat Memori RAM...';
+      }, 900);
+
+      setTimeout(() => {
+        document.getElementById('vnBox-ram').classList.remove('vn-active');
+        document.getElementById('vnBox-cpu').classList.add('vn-active');
+        document.getElementById('vnData-cpu').textContent = `CU Decode "${op}" → ALU Execute = ${res}`;
+        statusEl.textContent = 'Tahap 3 (Decode & Execute): Control Unit menerjemahkan perintah, lalu ALU menghitung hasil!';
+      }, 1900);
+
+      setTimeout(() => {
+        document.getElementById('vnBox-cpu').classList.remove('vn-active');
+        document.getElementById('vnBox-output').classList.add('vn-active');
+        document.getElementById('vnData-output').textContent = `Monitor Output: ${res}`;
+        statusEl.textContent = `Tahap 4 (Store & Output): Hasil akhir "${res}" disimpan dan ditampilkan di Monitor!`;
+        vnRunning = false;
+      }, 2900);
+    }
+
+    function showOsRole(role) {
+      const box = document.getElementById('osRoleDetailBox');
+      const descriptions = {
+        process: '<strong>1. Manajemen Proses (Multitasking):</strong> Sistem Operasi mengatur giliran eksekusi CPU secara cepat agar siswa dapat menjalankan aplikasi pengolah kata, browser materi, dan pemutar audio bersamaan.',
+        memory: '<strong>2. Manajemen Memori (RAM):</strong> Sistem Operasi mengalokasikan ruang RAM khusus untuk setiap aplikasi yang terbuka agar tidak saling menimpa (<em>crash</em>) dan membebaskan memori saat aplikasi ditutup.',
+        driver: '<strong>3. Manajemen Perangkat Keras (Driver):</strong> Sistem Operasi menjadi penerjemah antara perintah perangkat lunak (seperti klik Print) dengan perangkat keras fisik (Printer, Scanner, Keyboard).',
+        security: '<strong>4. Keamanan dan Hak Akses:</strong> Sistem Operasi mengatur autentikasi pengguna (password/PIN) dan menjaga integritas berkas sistem dari modifikasi ilegal.'
+      };
+      box.innerHTML = descriptions[role] || descriptions.process;
+    }
+
+    // =========================================================================
+    // 7. JOBSHEET INTERAKTIF (VENDING MACHINE & FLOWCHART BUILDER)
+    // =========================================================================
+    function switchJobsheetTab(tab) {
+      const isInd = tab === 'individu';
+      document.getElementById('jobsheetContent-individu').classList.toggle('hidden', !isInd);
+      document.getElementById('jobsheetContent-kelompok').classList.toggle('hidden', isInd);
+
+      document.getElementById('jsTabBtn-individu').className = isInd
+        ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-canvaPurple shadow-2xs'
+        : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900';
+
+      document.getElementById('jsTabBtn-kelompok').className = !isInd
+        ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-cyan-700 shadow-2xs'
+        : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900';
+    }
+
+    let vmStock = 3;
+    function simulateVendingMachine() {
+      const money = parseInt(document.getElementById('vmMoneyInput').value, 10);
+      const price = 5000;
+      const screen = document.getElementById('vmOutputScreen');
+
+      if (vmStock <= 0) {
+        screen.textContent = '[OUTPUT] Stok_Produk == 0 -> Maaf, Stok Sari Buah Sehat Habis! Tekan "Isi Stok".';
+        return;
+      }
+      if (money < price) {
+        screen.textContent = `[OUTPUT] Uang_Masuk (Rp ${money}) < Harga_Barang (Rp 5000) -> Uang kurang! Silakan tambah nominal uang pas.`;
+      } else if (money === price) {
+        vmStock--;
+        document.getElementById('vmStockBadge').textContent = `Stok: ${vmStock} Botol`;
+        screen.textContent = `[BERHASIL] Uang_Masuk == Rp 5000 & Stok tersedia! Sari Buah Sehat dikeluarkan. Sisa Stok_Produk = ${vmStock}.`;
+      } else {
+        screen.textContent = `[PERHATIAN] Uang_Masuk (Rp ${money}) != Rp 5000 -> Mesin hanya menerima uang pas Rp 5.000.`;
+      }
+    }
+
+    function restockVendingMachine() {
+      vmStock = 3;
+      document.getElementById('vmStockBadge').textContent = 'Stok: 3 Botol';
+      document.getElementById('vmOutputScreen').textContent = '[RESTOCK] Stok_Produk diisi ulang menjadi 3 botol.';
+    }
+
+    function copyJobsheetReport(type) {
+      let text = '';
+      let noticeEl = null;
+      if (type === 'individu') {
+        const nama = document.getElementById('jsIndNama').value || '-';
+        const kelas = document.getElementById('jsIndKelas').value || '-';
+        const dek = document.getElementById('jsIndDekomposisi').value;
+        const pola = document.getElementById('jsIndPola').value;
+        const abs = document.getElementById('jsIndAbstraksi').value;
+        const pseudo = document.getElementById('jsIndPseudocode').value;
+        text = `JOBSHEET INDIVIDU - VENDING MACHINE SARI BUAH\nNama: ${nama} | Kelas: ${kelas}\n1. Dekomposisi: ${dek}\n2. Pengenalan Pola: ${pola}\n3. Abstraksi: ${abs}\n4. Pseudocode:\n${pseudo}`;
+        noticeEl = document.getElementById('jsIndCopyNotice');
+      } else {
+        const anggota = document.getElementById('jsKelMembers').value || '-';
+        const bot = document.getElementById('jsKelBottleneck').value;
+        const pil = document.getElementById('jsKelPillars').value;
+        text = `JOBSHEET KELOMPOK PBL - SELF-SERVICE KIOSK KOPERASI\nAnggota: ${anggota}\n1. Bottleneck: ${bot}\n2. Pemetaan 4 Pilar: ${pil}`;
+        noticeEl = document.getElementById('jsKelCopyNotice');
+      }
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+
+      noticeEl.textContent = '✅ Laporan berhasil disalin ke clipboard! Siap ditempel ke dokumen tugas.';
+      noticeEl.classList.remove('hidden');
+    }
+
+    // Flowchart Builder
+    let flowSteps = [
+      { type: 'terminal', text: 'MULAI' },
+      { type: 'io', text: 'INPUT: Pindai Barcode Barang' },
+      { type: 'process', text: 'PROCESS: Hitung Total Belanja' },
+      { type: 'decision', text: 'DECISION: Ada Barang Lain? (Ya -> Ulangi)' },
+      { type: 'io', text: 'OUTPUT: Cetak Struk & Pembayaran Sukses' },
+      { type: 'terminal', text: 'SELESAI' }
+    ];
+
+    function renderFlowchart() {
+      const canvas = document.getElementById('flowchartCanvas');
+      if (flowSteps.length === 0) {
+        canvas.innerHTML = '<div class="text-xs text-slate-400 py-12">Klik simbol di atas untuk mulai menyusun flowchart...</div>';
+        return;
+      }
+      canvas.innerHTML = flowSteps.map((step, idx) => {
+        let shapeCls = 'fc-process bg-amber-100 border-amber-400 text-amber-950';
+        if (step.type === 'terminal') shapeCls = 'fc-terminal bg-purple-600 border-purple-700 text-white';
+        else if (step.type === 'io') shapeCls = 'fc-io bg-cyan-100 border-cyan-400 text-cyan-950';
+        else if (step.type === 'decision') shapeCls = 'rounded-xl bg-rose-100 border-2 border-dashed border-rose-400 text-rose-950';
+
+        return `
+          ${idx > 0 ? '<div class="text-slate-400 font-bold text-xs">↓</div>' : ''}
+          <div class="w-full max-w-xs px-4 py-2 border text-center text-xs font-bold flex items-center justify-between gap-2 ${shapeCls}">
+            <span class="flex-1">${step.text}</span>
+            <button type="button" onclick="removeFlowStep(${idx})" class="opacity-60 hover:opacity-100 text-[11px] cursor-pointer" title="Hapus simbol">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addFlowStep(type, text) {
+      flowSteps.push({ type, text });
+      renderFlowchart();
+    }
+
+    function removeFlowStep(idx) {
+      flowSteps.splice(idx, 1);
+      renderFlowchart();
+    }
+
+    function clearFlowchart() {
+      flowSteps = [];
+      renderFlowchart();
+    }
+
+    function resetFlowchartDefault() {
+      flowSteps = [
+        { type: 'terminal', text: 'MULAI' },
+        { type: 'io', text: 'INPUT: Pindai Barcode Barang' },
+        { type: 'process', text: 'PROCESS: Hitung Total Belanja' },
+        { type: 'decision', text: 'DECISION: Ada Barang Lain? (Ya -> Ulangi)' },
+        { type: 'io', text: 'OUTPUT: Cetak Struk & Pembayaran Sukses' },
+        { type: 'terminal', text: 'SELESAI' }
+      ];
+      renderFlowchart();
+    }
+
+    function reviewJobsheetWithGemini(type) {
+      openGeminiDrawer();
+      if (type === 'individu') {
+        const pseudo = document.getElementById('jsIndPseudocode').value;
+        sendGeminiMessage(`Tolong periksa dan beri masukan untuk pseudocode Vending Machine Sari Buah Sehat saya berikut:\n\n${pseudo}`);
+      } else {
+        const bot = document.getElementById('jsKelBottleneck').value;
+        const pil = document.getElementById('jsKelPillars').value;
+        sendGeminiMessage(`Tolong evaluasi rancangan kelompok kami untuk Sistem Kasir Mandiri Koperasi Sekolah:\nBottleneck: ${bot}\nSolusi 4 Pilar: ${pil}`);
+      }
+    }
+
+    // =========================================================================
+    // 8. TUGAS & EVALUASI (20 SOAL PILIHAN GANDA + 10 SOAL ESAI DARI PDF)
+    // =========================================================================
+    const MCQ_QUESTIONS = [
+      {
+        q: '1. Proses memecah masalah yang kompleks menjadi bagian-bagian kecil atau sub-masalah yang lebih sederhana disebut...',
+        options: ['A. Abstraksi', 'B. Dekomposisi', 'C. Pengenalan Pola', 'D. Algoritma', 'E. Generalisasi'],
+        ans: 1,
+        exp: 'Dekomposisi adalah memecah masalah besar/kompleks menjadi bagian-bagian kecil agar lebih mudah dikelola.'
+      },
+      {
+        q: '2. Kemampuan untuk melihat kesamaan atau tren dari berbagai masalah serupa dalam ilmu komputer dinamakan...',
+        options: ['A. Dekomposisi', 'B. Abstraksi', 'C. Pengenalan Pola (Pattern Recognition)', 'D. Automasi', 'E. Kompilasi'],
+        ans: 2,
+        exp: 'Pengenalan Pola (Pattern Recognition) mengidentifikasi kesamaan, keteraturan, atau tren pada data/masalah.'
+      },
+      {
+        q: '3. Tindakan menyaring informasi yang tidak relevan dan hanya berfokus pada informasi penting guna membangun sebuah model solusi disebut...',
+        options: ['A. Abstraksi', 'B. Debugging', 'C. Iterasi', 'D. Pseudocode', 'E. Flowchart'],
+        ans: 0,
+        exp: 'Abstraksi menyaring detail yang tidak penting dan mempertahankan informasi inti.'
+      },
+      {
+        q: '4. Urutan langkah-langkah logis dan terstruktur yang disusun untuk menyelesaikan suatu masalah secara sistematis disebut...',
+        options: ['A. Variabel', 'B. Algoritma', 'C. Sintaks', 'D. Kompilator', 'E. Bytecode'],
+        ans: 1,
+        exp: 'Algoritma adalah urutan langkah logis, terstruktur, dan sistematis untuk memecahkan masalah.'
+      },
+      {
+        q: '5. Notasi penulisan algoritma yang menyerupai bahasa pemrograman tingkat tinggi namun menggunakan bahasa sehari-hari yang mudah dipahami disebut...',
+        options: ['A. Flowchart', 'B. Diagram Alir', 'C. Pseudocode', 'D. Source Code', 'E. Binary Code'],
+        ans: 2,
+        exp: 'Pseudocode adalah notasi algoritma berbasis teks terstruktur yang mudah dibaca manusia.'
+      },
+      {
+        q: '6. Simbol geometris berbentuk belah ketupat (rhombus) dalam flowchart standar biasanya digunakan untuk menyatakan...',
+        options: ['A. Proses perhitungan data', 'B. Awal atau akhir program (Terminal)', 'C. Proses Masukan/Keluaran (Input/Output)', 'D. Percabangan atau pengambilan keputusan (Decision)', 'E. Penghubung antarhalaman'],
+        ans: 3,
+        exp: 'Belah ketupat (Decision) merepresentasikan kondisi percabangan Ya/Tidak (True/False).'
+      },
+      {
+        q: '7. Perhatikan potongan pseudocode: IF nilai >= 75 THEN Print "Lulus" ELSE Print "Remedial" ENDIF. Jika variabel nilai bernilai 75, apa keluaran (output) dari program tersebut?',
+        options: ['A. Remedial', 'B. Lulus', 'C. Error', 'D. 75', 'E. Kosong'],
+        ans: 1,
+        exp: 'Karena syaratnya adalah nilai >= 75 (lebih besar atau sama dengan 75), maka nilai 75 bernilai BENAR dan mencetak "Lulus".'
+      },
+      {
+        q: '8. Dalam struktur kontrol perulangan (looping), struktur yang digunakan ketika jumlah pengulangan sudah diketahui secara pasti sejak awal adalah...',
+        options: ['A. While-Do', 'B. Repeat-Until', 'C. For-To-Do', 'D. If-Then-Else', 'E. Branching'],
+        ans: 2,
+        exp: 'Perulangan For-To-Do dipakai ketika batas awal dan akhir jumlah iterasi sudah pasti.'
+      },
+      {
+        q: '9. Apa fungsi utama dari simbol kotak persegi panjang (process) di dalam diagram alir (flowchart)?',
+        options: ['A. Menunjukkan proses pengolahan data atau perhitungan aritmatika', 'B. Menunjukkan tempat penyimpanan file eksternal', 'C. Menunjukkan arah panah aliran data', 'D. Menunjukkan titik awal program dimulai', 'E. Menunjukkan proses pembacaan data dari keyboard'],
+        ans: 0,
+        exp: 'Persegi panjang (Process) menyatakan pengolahan data, pemberian nilai variabel, atau operasi matematika.'
+      },
+      {
+        q: '10. Manakah di bawah ini yang merupakan ciri-ciri algoritma yang baik menurut Donald Knuth?',
+        options: ['A. Ambigu dan tidak memiliki batasan akhir', 'B. Memiliki masukan (input), keluaran (output), pasti (definiteness), efisien, dan berhingga (finiteness)', 'C. Berjalan tanpa batas waktu (infinite loop)', 'D. Hanya bisa dijalankan pada satu jenis komputer saja', 'E. Menggunakan bahasa mesin murni (biner)'],
+        ans: 1,
+        exp: 'Donald Knuth merumuskan 5 ciri algoritma: Input, Output, Definiteness, Finiteness, dan Effectiveness.'
+      },
+      {
+        q: '11. Jika sebuah algoritma dirancang untuk mencari data dalam sebuah daftar yang sudah terurut dengan cara membagi dua daftar secara berulang, metode apakah yang sedang digunakan?',
+        options: ['A. Linear Search', 'B. Binary Search', 'C. Bubble Sort', 'D. Sequential Search', 'E. Random Search'],
+        ans: 1,
+        exp: 'Binary Search membagi ruang pencarian menjadi dua bagian secara berulang pada data terurut.'
+      },
+      {
+        q: '12. Perhatikan urutan angka acak berikut: [5, 2, 9, 1, 5]. Jika diurutkan secara menaik (ascending) menggunakan prinsip perbandingan bertetangga, angka berapakah yang berada di posisi pertama?',
+        options: ['A. 9', 'B. 5', 'C. 2', 'D. 1', 'E. 0'],
+        ans: 3,
+        exp: 'Urutan menaik dari [5, 2, 9, 1, 5] adalah [1, 2, 5, 5, 9], sehingga elemen paling depan adalah 1.'
+      },
+      {
+        q: '13. Apa makna dari sifat Finiteness (berhingga) dalam sebuah algoritma?',
+        options: ['A. Algoritma harus memiliki jutaan baris kode', 'B. Algoritma harus berhenti setelah mengerjakan sejumlah langkah terbatas', 'C. Algoritma dapat berjalan selamanya tanpa henti', 'D. Algoritma hanya boleh menerima input berupa angka', 'E. Algoritma tidak memerlukan memori komputer'],
+        ans: 1,
+        exp: 'Finiteness berarti algoritma wajib berakhir setelah menjalankan sejumlah langkah yang terbatas.'
+      },
+      {
+        q: '14. Apa perbedaan mendasar antara metode pencarian linier (linear search) dan pencarian biner (binary search)?',
+        options: ['A. Linear search membutuhkan data terurut, sedangkan binary search tidak', 'B. Linear search memeriksa data satu per satu dari awal, sedangkan binary search membagi data menjadi dua bagian (syarat data harus terurut)', 'C. Linear search lebih cepat daripada binary search dalam jutaan data', 'D. Binary search hanya bisa digunakan untuk data teks', 'E. Tidak ada perbedaan sama sekali'],
+        ans: 1,
+        exp: 'Linear search mengecek berurutan tanpa syarat terurut, sedangkan binary search membelah dua data yang wajib terurut.'
+      },
+      {
+        q: '15. Simbol jajar genjang (parallelogram) dalam flowchart digunakan untuk merepresentasikan...',
+        options: ['A. Proses logika', 'B. Operasi Matematika', 'C. Proses Masukan (Input) dan Keluaran (Output)', 'D. Keputusan bersyarat', 'E. Sambungan garis alir'],
+        ans: 2,
+        exp: 'Jajar genjang digunakan untuk pembacaan masukan (Input) maupun penampilan keluaran (Output).'
+      },
+      {
+        q: '16. Dalam konteks Berpikir Komputasional, ketika seorang siswa mengabaikan warna latar belakang dan ukuran font teks saat merancang logika program perhitungan nilai, proses apa yang sedang ia terapkan?',
+        options: ['A. Dekomposisi', 'B. Pengenalan pola', 'C. Abstraksi', 'D. Debugging', 'E. Kompilasi'],
+        ans: 2,
+        exp: 'Mengabaikan aspek tampilan visual yang tidak memengaruhi rumus nilai adalah contoh abstraksi.'
+      },
+      {
+        q: '17. Perhatikan baris pseudocode: X = 10; Y = 5; X = X + Y; Y = X - Y; X = X - Y. Nilai akhir dari variabel X dan Y setelah dieksekusi adalah...',
+        options: ['A. X = 10, Y = 5', 'B. X = 5, Y = 10', 'C. X = 15, Y = 5', 'D. X = 10, Y = 10', 'E. X = 0, Y = 0'],
+        ans: 1,
+        exp: 'Trace: X=10+5=15 -> Y=15-5=10 -> X=15-10=5. Nilai X dan Y bertukar menjadi X=5, Y=10.'
+      },
+      {
+        q: '18. Apa yang dimaksud dengan proses debugging dalam penyusunan program komputer?',
+        options: ['A. Menulis kode baru sebanyak-banyaknya', 'B. Mencari dan memperbaiki kesalahan/kutu (bug) logika atau sintaks pada program', 'C. Mempercepat koneksi internet saat mengunggah program', 'D. Mengubah bahasa pemrograman ke bentuk biner', 'E. Menghapus seluruh file sistem operasi'],
+        ans: 1,
+        exp: 'Debugging adalah proses melacak dan memperbaiki bug (kesalahan sintaks maupun logika) pada program.'
+      },
+      {
+        q: '19. Manakah jenis struktur kontrol percabangan yang paling tepat digunakan jika suatu kondisi memiliki lebih dari dua cabang pilihan (misalnya penilaian huruf A, B, C, D)?',
+        options: ['A. If-Then tunggal', 'B. If-Then-Else bertingkat (Nested IF / Else-If)', 'C. Perulangan For', 'D. Perulangan While', 'E. Sekuensial lurus'],
+        ans: 1,
+        exp: 'Percabangan bertingkat (Else-If / Nested IF) digunakan untuk mengevaluasi lebih dari dua alternatif kondisi.'
+      },
+      {
+        q: '20. Mengapa perancangan algoritma (seperti menggunakan flowchart atau pseudocode) harus dilakukan sebelum seseorang mulai menulis kode program (coding) di komputer?',
+        options: ['A. Agar komputer terlihat lebih mahal', 'B. Untuk memetakan alur logika secara jelas sehingga mengurangi risiko kesalahan logika saat penulisan kode nyata', 'C. Agar ukuran file program menjadi lebih kecil', 'D. Karena komputer tidak bisa membaca teks biasa', 'E. Supaya tidak perlu menggunakan listrik'],
+        ans: 1,
+        exp: 'Perancangan algoritma memetakan alur solusi sejak awal sehingga proses coding lebih terarah dan minim bug logika.'
+      }
+    ];
+
+    const ESSAY_QUESTIONS = [
+      '1. Jelaskan secara rinci 4 pilar utama dalam Berpikir Komputasional (Computational Thinking)!',
+      '2. Mengapa tahapan dekomposisi sangat membantu seseorang dalam menyelesaikan masalah yang berskala besar atau rumit?',
+      '3. Buatlah sebuah contoh algoritma dalam bentuk narasi langkah demi langkah (steps) untuk proses membuat segelas teh manis hangat!',
+      '4. Tuliskan sebuah rancangan pseudocode sederhana untuk menentukan apakah sebuah bilangan yang dimasukkan oleh pengguna bernilai Ganjil atau Genap!',
+      '5. Studi Kasus: Rancang pseudocode untuk menentukan status kelulusan siswa berdasarkan nilai ujian tulis (bobot 60%) dan nilai praktik (bobot 40%). Jika nilai akhir >= 70 statusnya "Kompeten", jika kurang maka "Belum Kompeten".',
+      '6. Jelaskan perbedaan fungsi antara simbol Decision (belah ketupat) dan simbol Process (persegi panjang) di dalam pembuatan diagram alir (flowchart)!',
+      '7. Analisis mengapa algoritma pencarian biner (binary search) mensyaratkan data harus diurutkan terlebih dahulu sebelum pencarian dilakukan!',
+      '8. Apa yang dimaksud dengan kesalahan logika (logical error) dalam sebuah program, dan bagaimana cara mendeteksinya dibandingkan dengan kesalahan sintaks (syntax error)?',
+      '9. Buatlah rancangan pseudocode menggunakan struktur perulangan (looping, contoh: For atau While) untuk mencetak angka dari 1 sampai dengan 10 ke layar!',
+      '10. Deskripsikan bagaimana penerapan konsep abstraksi dapat membantu seorang perancang perangkat lunak (software engineer) ketika ia ingin merancang aplikasi navigasi peta digital!'
+    ];
+
+    let userMcqAnswers = new Array(MCQ_QUESTIONS.length).fill(null);
+    let mcqGraded = false;
+
+    function switchTugasTab(tab) {
+      const isPg = tab === 'pg';
+      document.getElementById('tugasContent-pg').classList.toggle('hidden', !isPg);
+      document.getElementById('tugasContent-esai').classList.toggle('hidden', isPg);
+
+      document.getElementById('tugasTabBtn-pg').className = isPg
+        ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-canvaPurple shadow-2xs'
+        : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900';
+
+      document.getElementById('tugasTabBtn-esai').className = !isPg
+        ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-amber-800 shadow-2xs'
+        : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900';
+    }
+
+    function renderMcqList() {
+      const container = document.getElementById('mcqContainer');
+      container.innerHTML = MCQ_QUESTIONS.map((item, qIdx) => {
+        const chosen = userMcqAnswers[qIdx];
+        return `
+          <div class="rounded-3xl bg-white border border-slate-200/90 shadow-2xs p-4 sm:p-5 space-y-3">
+            <p class="font-semibold text-sm sm:text-base text-slate-900 leading-relaxed">${item.q}</p>
+            <div class="grid grid-cols-1 gap-2">
+              ${item.options.map((opt, oIdx) => {
+                let btnCls = 'bg-slate-50 hover:bg-purple-50 border-slate-200 text-slate-800';
+                if (mcqGraded) {
+                  if (oIdx === item.ans) {
+                    btnCls = 'bg-emerald-100 border-emerald-500 text-emerald-950 font-bold';
+                  } else if (chosen === oIdx && chosen !== item.ans) {
+                    btnCls = 'bg-rose-100 border-rose-500 text-rose-950 font-bold';
+                  }
+                } else if (chosen === oIdx) {
+                  btnCls = 'bg-purple-100 border-canvaPurple text-purple-950 font-bold';
+                }
+
+                return `
+                  <button
+                    type="button"
+                    onclick="selectMcqOption(${qIdx}, ${oIdx})"
+                    class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${btnCls}"
+                  >
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${
+              mcqGraded
+                ? `<div class="rounded-xl px-3.5 py-2 text-xs font-medium ${
+                    chosen === item.ans ? 'bg-emerald-50 text-emerald-900' : 'bg-amber-50 text-amber-950'
+                  }"><strong>Pembahasan:</strong> ${item.exp}</div>`
+                : ''
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectMcqOption(qIdx, oIdx) {
+      if (mcqGraded) return;
+      userMcqAnswers[qIdx] = oIdx;
+      const answered = userMcqAnswers.filter((v) => v !== null).length;
+      document.getElementById('pgAnsweredCount').textContent = `${answered} / 20`;
+      renderMcqList();
+    }
+
+    function gradeMcqQuiz() {
+      mcqGraded = true;
+      let correct = 0;
+      MCQ_QUESTIONS.forEach((item, idx) => {
+        if (userMcqAnswers[idx] === item.ans) correct++;
+      });
+      const score = correct * 5;
+      const banner = document.getElementById('pgScoreBanner');
+      banner.textContent = `Benar: ${correct}/20 • Nilai Akhir: ${score} / 100`;
+      banner.classList.remove('hidden');
+      renderMcqList();
+    }
+
+    function resetMcqQuiz() {
+      userMcqAnswers = new Array(MCQ_QUESTIONS.length).fill(null);
+      mcqGraded = false;
+      document.getElementById('pgAnsweredCount').textContent = '0 / 20';
+      document.getElementById('pgScoreBanner').classList.add('hidden');
+      renderMcqList();
+    }
+
+    function renderEssayList() {
+      const container = document.getElementById('essayContainer');
+      container.innerHTML = ESSAY_QUESTIONS.map((qText, idx) => `
+        <div class="rounded-3xl bg-white border border-slate-200/90 shadow-2xs p-4 sm:p-5 space-y-3">
+          <p class="font-semibold text-sm sm:text-base text-slate-900 leading-relaxed">${qText}</p>
+          <textarea
+            id="essayAns-${idx}"
+            rows="3"
+            placeholder="Tuliskan jawaban atau rancangan pseudocode kamu di sini..."
+            class="w-full rounded-xl border border-slate-300 focus:border-canvaPurple outline-none p-3 text-xs sm:text-sm"
+          ></textarea>
+          <div class="flex justify-end">
+            <button
+              type="button"
+              onclick="reviewEssayWithGemini(${idx})"
+              class="px-3.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold text-xs cursor-pointer"
+            >
+              ✦ Minta Review Gemini
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function reviewEssayWithGemini(idx) {
+      const q = ESSAY_QUESTIONS[idx];
+      const ans = document.getElementById(`essayAns-${idx}`).value.trim() || '(Belum diisi siswa, tolong jelaskan panduan jawabannya)';
+      openGeminiDrawer();
+      sendGeminiMessage(`Tolong periksa jawaban esai Informatika berikut:\nSoal: ${q}\nJawaban Siswa: ${ans}`);
+    }
+
+    // =========================================================================
+    // 9. TANYA GEMINI INTEGRATION (API + SMART EDUCATIONAL FALLBACK)
+    // =========================================================================
+    function openGeminiDrawer() {
+      const drawer = document.getElementById('geminiDrawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+      document.getElementById('geminiUserInput').focus();
+    }
+
+    function closeGeminiDrawer() {
+      const drawer = document.getElementById('geminiDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function askGeminiPreset(promptText) {
+      openGeminiDrawer();
+      sendGeminiMessage(promptText);
+    }
+
+    document.getElementById('geminiChatForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('geminiUserInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      await sendGeminiMessage(text);
+    });
+
+    async function sendGeminiMessage(prompt) {
+      const feed = document.getElementById('geminiChatFeed');
+      const apiKey = document.getElementById('geminiApiKeyInput').value.trim();
+
+      feed.innerHTML += `
+        <div class="flex items-start justify-end">
+          <div class="rounded-2xl rounded-tr-none bg-canvaPurple text-white p-3.5 text-xs sm:text-sm leading-relaxed max-w-[85%] whitespace-pre-wrap">${escapeHtml(prompt)}</div>
+        </div>
+      `;
+
+      const loadId = 'gem-load-' + Date.now();
+      feed.innerHTML += `
+        <div id="${loadId}" class="flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-canvaPurple to-canvaTeal text-white flex items-center justify-center text-xs font-bold shrink-0">AI</div>
+          <div class="rounded-2xl rounded-tl-none bg-white border border-slate-200 p-3.5 text-xs sm:text-sm text-slate-500">Sedang menganalisis materi &amp; menyusun penjelasan...</div>
+        </div>
+      `;
+      feed.scrollTop = feed.scrollHeight;
+
+      let replyHtml = '';
+      if (apiKey) {
+        try {
+          const response = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                systemInstruction: {
+                  parts: [{
+                    text: 'Kamu adalah guru pendamping Informatika kelas X SMK yang ramah, komunikatif, dan suportif dalam bahasa Indonesia. Jelaskan Unit 3 Algoritma Pemecahan Masalah (Array, Stack, Queue, Linear/Binary Search, Bubble Sort, GIGO, Data Cleaning, Von Neumann, Flowchart, Pseudocode) secara jelas dengan analogi kehidupan sehari-hari.'
+                  }]
+                },
+                contents: [{ role: 'user', parts: [{ text: prompt }] }]
+              })
+            }
+          );
+          const data = await response.json();
+          const textOut = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          replyHtml = textOut ? formatMarkdownSimple(textOut) : buildSmartTutorReply(prompt);
+        } catch (err) {
+          replyHtml = buildSmartTutorReply(prompt);
+        }
+      } else {
+        replyHtml = buildSmartTutorReply(prompt);
+      }
+
+      const loadNode = document.getElementById(loadId);
+      if (loadNode) loadNode.remove();
+
+      feed.innerHTML += `
+        <div class="flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-canvaPurple to-canvaTeal text-white flex items-center justify-center text-xs font-bold shrink-0">AI</div>
+          <div class="rounded-2xl rounded-tl-none bg-white border border-slate-200 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed max-w-[88%]">${replyHtml}</div>
+        </div>
+      `;
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function buildSmartTutorReply(query) {
+      const q = query.toLowerCase();
+      if (q.includes('lifo') || q.includes('fifo') || q.includes('stack') || q.includes('queue')) {
+        return `<strong>Perbedaan Utama Stack vs Queue:</strong><br>• <strong>Stack (LIFO - Last In, First Out):</strong> Yang terakhir masuk ke atas tumpukan keluar lebih dulu. Contoh: tumpukan piring di kantin atau tombol <em>Undo (Ctrl+Z)</em>.<br>• <strong>Queue (FIFO - First In, First Out):</strong> Yang datang pertama di depan antrean dilayani lebih dulu. Contoh: antrean kasir koperasi atau antrean cetak dokumen (<em>Print Queue</em>).`;
+      }
+      if (q.includes('binary search')) {
+        return `<strong>Mengapa Binary Search wajib data terurut?</strong><br>Karena Binary Search membandingkan target dengan <em>elemen tengah</em> untuk memutuskan apakah harus membuang seluruh bagian kiri atau kanan. Jika data masih acak, kita tidak bisa menjamin angka yang lebih kecil pasti berada di sebelah kiri!`;
+      }
+      if (q.includes('cu') || q.includes('alu') || q.includes('von neumann')) {
+        return `<strong>Peran CU &amp; ALU di CPU Von Neumann:</strong><br>• <strong>CU (Control Unit):</strong> Bertindak seperti konduktor orkestra—mengambil instruksi dari RAM (<em>Fetch</em>), menerjemahkannya (<em>Decode</em>), dan mengatur aliran data.<br>• <strong>ALU (Arithmetic Logic Unit):</strong> Bertindak sebagai kalkulator super cepat yang menghitung operasi matematika (+, -, ×, ÷) dan perbandingan logika (&gt;, &lt;, ==).`;
+      }
+      if (q.includes('gigo') || q.includes('garbage')) {
+        return `<strong>Prinsip GIGO (Garbage In, Garbage Out):</strong><br>Jika formulir nilai atau stok barang diisi data salah (misalnya nilai <code>1050</code> atau data ganda), komputer tetap memprosesnya sehingga rata-rata rapor atau laporan keuangan menjadi keliru. Solusinya adalah menerapkan <strong>Data Validation</strong> saat input dan <strong>Data Cleaning</strong> sebelum analisis.`;
+      }
+      if (q.includes('vending') || q.includes('pseudocode') || q.includes('review')) {
+        return `<strong>Umpan Balik Struktur Logika:</strong><br>1. Pastikan struktur selalu diawali <code>MULAI</code> dan diakhiri <code>SELESAI</code>.<br>2. Periksa urutan pengecekan kondisi: cek ketersediaan stok (<code>Stok_Produk &gt; 0</code>) terlebih dahulu sebelum memproses pembayaran.<br>3. Pastikan setiap cabang <code>IF</code> memiliki aksi keluaran (<code>PRINT</code>) yang jelas dan ditutup dengan <code>ENDIF</code>.`;
+      }
+      return `Pertanyaan yang bagus! Dalam <strong>Unit 3 Algoritma Pemecahan Masalah</strong>, biasakan memecah soal lewat <strong>4 Pilar Berpikir Komputasional</strong> (Dekomposisi, Pengenalan Pola, Abstraksi, Algoritma), lalu uji alur logikanya melalui <strong>Flowchart</strong> atau <strong>Pseudocode</strong> sebelum menulis kode program.`;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function formatMarkdownSimple(text) {
+      return escapeHtml(text)
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-purple-50 text-purple-900 font-mono text-xs">$1</code>')
+        .replace(/\n/g, '<br>');
+    }
+
+    // =========================================================================
+    // 10. INISIALISASI HALAMAN
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderArrayVisual();
+      renderStackVisual();
+      renderQueueVisual();
+      resetSearchSimulation();
+      resetBubbleSort([5, 2, 9, 1, 6]);
+      renderCleaningTable();
+      renderFlowchart();
+      renderMcqList();
+      renderEssayList();
+    });
+  </script>
+</body>
+</html>
